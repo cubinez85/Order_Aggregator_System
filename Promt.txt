@@ -1,0 +1,73 @@
+Название: Order Aggregator System
+Цель: Автоматическая обработка заказов с различных платформ-агрегаторов, выгрузка из email с интеграцией в Битрикс24
+Статус: Production-ready (запущено на сервере)
+
+Основные функции:
+
+📥 Сбор заказов из разных источников: Excel/CSV файлы, email письма
+
+🔄 Автоматическая обработка с трансформацией в единый формат
+
+🚀 Интеграция с Битрикс24 через REST API
+
+📊 Админ-панель для мониторинга и управления
+
+📁 Управление файлами входящих/исходящих данных
+
+📝 Детальное логирование всех операций
+🏗️ АРХИТЕКТУРА СИСТЕМЫ
+Order Aggregator System
+├── Frontend: Flask-Admin (панель управления)
+├── Backend: Flask + Gunicorn + PostgreSQL
+├── Парсеры: Excel/CSV, Email (IMAP)
+├── Интеграция: Битрикс24 REST API
+├── Планировщик: APScheduler (фоновые задачи)
+└── Инфраструктура: Nginx + Systemd + Ubuntu 22.04
+
+⚙️ ТЕХНИЧЕСКИЙ СТЕК
+Backend:
+Язык: Python 3.10
+
+Фреймворк: Flask 2.3.3
+
+ORM: SQLAlchemy + Flask-SQLAlchemy
+
+Миграции: Alembic + Flask-Migrate
+
+Админка: Flask-Admin 1.6.1
+
+Аутентификация: Flask-Login
+
+Планировщик: APScheduler
+
+HTTP клиент: Requests
+
+Парсинг данных: Pandas, Openpyxl
+
+База данных:
+Основная: PostgreSQL 14
+
+Кэш: Redis (опционально)
+
+Инфраструктура:
+Веб-сервер: Gunicorn + Nginx
+
+ОС: Ubuntu 22.04 LTS
+
+Инициализация: Systemd
+
+Пользователь: cubinez85:cubinez85
+
+Интеграции:
+CRM: Битрикс24 (REST API)
+
+Почта: SMTP сервер (порт 25, TLS/SSL опционально)
+
+Файлы: Excel, CSV, Email парсинг
+
+Основные endpoints:
+http://develop.cubinez.ru/admin/ - Админ панель
+
+http://develop.cubinez.ru/admin/user/ - Пользователи
+
+http://develop.cubinez.ru/admin/order/ - Заказы
