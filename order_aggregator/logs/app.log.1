@@ -1,0 +1,76 @@
+2025-12-20 18:13:18,450 ERROR: Exception on /admin/ [GET] [in /var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py:1414]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 455, in index
+    return self.render(self._template)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 308, in render
+    return render_template(template, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/templates/bootstrap3/admin/index.html", line 1, in top-level template code
+    {% extends 'admin/master.html' %}
+  File "/var/www/order_aggregator/app/templates/admin/master.html", line 80, in top-level template code
+    <a class="navbar-brand" href="{{ url_for('dashboard.index') }}">
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1697, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1686, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/map.py", line 950, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'dashboard.index'. Did you mean 'admin.index' instead?
+2025-12-20 18:17:19,288 INFO: Application startup [in /var/www/order_aggregator/wsgi.py:33]
+2025-12-20 18:17:20,082 INFO: Application startup [in /var/www/order_aggregator/wsgi.py:33]
+2025-12-20 18:18:34,587 INFO: Application startup [in /var/www/order_aggregator/wsgi.py:33]
+2025-12-20 18:18:34,647 INFO: Application startup [in /var/www/order_aggregator/wsgi.py:33]
+2025-12-20 18:29:18,318 ERROR: Exception on /admin/admin_files/ [GET] [in /var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py:1414]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/app/admin/views.py", line 166, in index
+    return render_template('admin/files.html',
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/var/www/order_aggregator/app/templates/admin/files.html", line 1, in top-level template code
+    {% extends 'admin/master.html' %}
+  File "/var/www/order_aggregator/app/templates/admin/master.html", line 80, in top-level template code
+    <a class="navbar-brand" href="{{ url_for('dashboard.index') }}">
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1697, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1686, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/map.py", line 950, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'dashboard.index'. Did you mean 'admin.index' instead?

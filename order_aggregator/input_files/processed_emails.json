@@ -1,0 +1,20 @@
+{
+  "de02a797e37f6cfcac452218c2069127": {
+    "id": "1",
+    "subject": "test",
+    "date": "Fri, 2 Jan 2026 15:07:04 +0000",
+    "processed_at": "2026-01-07T09:49:12.488026",
+    "attachments": [
+      "test_order.csv"
+    ]
+  },
+  "158a72cb7291e51853896067106cd225": {
+    "id": "2",
+    "subject": "test",
+    "date": "Fri, 2 Jan 2026 16:27:27 +0000",
+    "processed_at": "2026-01-07T09:49:12.510028",
+    "attachments": [
+      "test_order.xlsx"
+    ]
+  }
+}

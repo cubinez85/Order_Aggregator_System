@@ -1,0 +1,2535 @@
+
+[2025-12-23 11:44:46 +0300] [1004] [INFO] Starting gunicorn 21.2.0
+[2025-12-23 11:44:46 +0300] [1004] [INFO] Listening at: http://0.0.0.0:9000 (1004)
+[2025-12-23 11:44:46 +0300] [1004] [INFO] Using worker: sync
+[2025-12-23 11:44:46 +0300] [1006] [INFO] Booting worker with pid: 1006
+[2025-12-23 12:00:05 +0300] [1004] [INFO] Handling signal: term
+[2025-12-23 12:00:05 +0300] [1006] [INFO] Worker exiting (pid: 1006)
+[2025-12-23 12:00:05 +0300] [1004] [INFO] Shutting down: Master
+[2025-12-23 12:40:02 +0300] [1692] [INFO] Starting gunicorn 21.2.0
+[2025-12-23 12:40:02 +0300] [1692] [INFO] Listening at: http://127.0.0.1:8000 (1692)
+[2025-12-23 12:40:02 +0300] [1692] [INFO] Using worker: sync
+[2025-12-23 12:40:02 +0300] [1695] [INFO] Booting worker with pid: 1695
+[2025-12-23 12:40:02 +0300] [1696] [INFO] Booting worker with pid: 1696
+[2025-12-23 12:40:02 +0300] [1697] [INFO] Booting worker with pid: 1697
+[2025-12-23 12:41:51,369] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/app/admin/views.py", line 25, in index
+    'total_orders': Order.query.count(),
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 3131, in count
+    self._legacy_from_self(col).enable_eagerloads(False).scalar()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2824, in scalar
+    ret = self.one()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2797, in one
+    return self._iter().one()  # type: ignore
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2846, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2246, in execute
+    return self._execute_internal(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2141, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1412, in execute
+    return meth(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/sql/elements.py", line 483, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1635, in _execute_clauseelement
+    ret = self._execute_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1844, in _execute_context
+    return self._exec_single_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1984, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 2339, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+[SQL: SELECT count(*) AS count_1 
+FROM (SELECT orders.id AS orders_id, orders.order_id AS orders_order_id, orders.platform AS orders_platform, orders.customer_name AS orders_customer_name, orders.customer_phone AS orders_customer_phone, orders.customer_email AS orders_customer_email, orders.customer_address AS orders_customer_address, orders.total_amount AS orders_total_amount, orders.items AS orders_items, orders.comment AS orders_comment, orders.status AS orders_status, orders.error_message AS orders_error_message, orders.created_at AS orders_created_at, orders.processed_at AS orders_processed_at 
+FROM orders) AS anon_1]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+  File "/var/www/order_aggregator/app/admin/views.py", line 46, in index
+    return self.render('admin/index.html',
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 308, in render
+    return render_template(template, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/var/www/order_aggregator/app/templates/admin/index.html", line 1, in top-level template code
+    {% extends 'admin/master.html' %}
+  File "/var/www/order_aggregator/app/templates/admin/master.html", line 29, in top-level template code
+    {% block page_body %}
+  File "/var/www/order_aggregator/app/templates/admin/master.html", line 79, in block 'page_body'
+    {% block body %}
+  File "/var/www/order_aggregator/app/templates/admin/index.html", line 74, in block 'body'
+    <a href="{{ url_for('order.index_view') if 'order.index_view' in app.view_functions else '#' }}"
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 485, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'app' is undefined
+[2025-12-23 12:42:30 +0300] [1761] [INFO] Starting gunicorn 21.2.0
+[2025-12-23 12:42:30 +0300] [1761] [INFO] Listening at: http://127.0.0.1:8000 (1761)
+[2025-12-23 12:42:30 +0300] [1761] [INFO] Using worker: sync
+[2025-12-23 12:42:30 +0300] [1763] [INFO] Booting worker with pid: 1763
+[2025-12-23 12:42:30 +0300] [1764] [INFO] Booting worker with pid: 1764
+[2025-12-23 12:42:30 +0300] [1765] [INFO] Booting worker with pid: 1765
+[2025-12-23 12:48:10 +0300] [1761] [INFO] Handling signal: term
+[2025-12-23 12:48:10 +0300] [1764] [INFO] Worker exiting (pid: 1764)
+[2025-12-23 12:48:10 +0300] [1763] [INFO] Worker exiting (pid: 1763)
+[2025-12-23 12:48:10 +0300] [1765] [INFO] Worker exiting (pid: 1765)
+[2025-12-23 12:48:11 +0300] [1761] [INFO] Shutting down: Master
+[2025-12-23 12:52:22 +0300] [1965] [INFO] Starting gunicorn 21.2.0
+[2025-12-23 12:52:22 +0300] [1965] [INFO] Listening at: http://127.0.0.1:8000 (1965)
+[2025-12-23 12:52:22 +0300] [1965] [INFO] Using worker: sync
+[2025-12-23 12:52:22 +0300] [1967] [INFO] Booting worker with pid: 1967
+[2025-12-23 12:54:05,133] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+  File "/var/www/order_aggregator/app/admin/views.py", line 23, in index
+    'total_orders': Order.query.count(),
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 3131, in count
+    self._legacy_from_self(col).enable_eagerloads(False).scalar()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2824, in scalar
+    ret = self.one()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2797, in one
+    return self._iter().one()  # type: ignore
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2846, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2246, in execute
+    return self._execute_internal(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2141, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1412, in execute
+    return meth(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/sql/elements.py", line 483, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1635, in _execute_clauseelement
+    ret = self._execute_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1844, in _execute_context
+    return self._exec_single_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1984, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 2339, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+[SQL: SELECT count(*) AS count_1 
+FROM (SELECT orders.id AS orders_id, orders.order_id AS orders_order_id, orders.platform AS orders_platform, orders.customer_name AS orders_customer_name, orders.customer_phone AS orders_customer_phone, orders.customer_email AS orders_customer_email, orders.customer_address AS orders_customer_address, orders.total_amount AS orders_total_amount, orders.items AS orders_items, orders.comment AS orders_comment, orders.status AS orders_status, orders.error_message AS orders_error_message, orders.created_at AS orders_created_at, orders.processed_at AS orders_processed_at 
+FROM orders) AS anon_1]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+[2025-12-23 12:57:30 +0300] [1967] [INFO] Worker exiting (pid: 1967)
+[2025-12-23 12:57:30 +0300] [1965] [INFO] Handling signal: term
+[2025-12-23 12:57:30 +0300] [1965] [ERROR] Worker (pid:1967) was sent SIGTERM!
+[2025-12-23 12:57:31 +0300] [1965] [INFO] Shutting down: Master
+[2025-12-23 12:58:34,509] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+  File "/var/www/order_aggregator/app/admin/views.py", line 23, in index
+    'total_orders': Order.query.count(),
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 3131, in count
+    self._legacy_from_self(col).enable_eagerloads(False).scalar()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2824, in scalar
+    ret = self.one()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2797, in one
+    return self._iter().one()  # type: ignore
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2846, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2246, in execute
+    return self._execute_internal(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2141, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1412, in execute
+    return meth(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/sql/elements.py", line 483, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1635, in _execute_clauseelement
+    ret = self._execute_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1844, in _execute_context
+    return self._exec_single_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1984, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 2339, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+[SQL: SELECT count(*) AS count_1 
+FROM (SELECT orders.id AS orders_id, orders.order_id AS orders_order_id, orders.platform AS orders_platform, orders.customer_name AS orders_customer_name, orders.customer_phone AS orders_customer_phone, orders.customer_email AS orders_customer_email, orders.customer_address AS orders_customer_address, orders.total_amount AS orders_total_amount, orders.items AS orders_items, orders.comment AS orders_comment, orders.status AS orders_status, orders.error_message AS orders_error_message, orders.created_at AS orders_created_at, orders.processed_at AS orders_processed_at 
+FROM orders) AS anon_1]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+[2025-12-24 15:40:22,384] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+  File "/var/www/order_aggregator/app/admin/views.py", line 23, in index
+    'total_orders': Order.query.count(),
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 3131, in count
+    self._legacy_from_self(col).enable_eagerloads(False).scalar()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2824, in scalar
+    ret = self.one()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2797, in one
+    return self._iter().one()  # type: ignore
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2846, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2246, in execute
+    return self._execute_internal(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2141, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1412, in execute
+    return meth(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/sql/elements.py", line 483, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1635, in _execute_clauseelement
+    ret = self._execute_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1844, in _execute_context
+    return self._exec_single_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1984, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 2339, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+[SQL: SELECT count(*) AS count_1 
+FROM (SELECT orders.id AS orders_id, orders.order_id AS orders_order_id, orders.platform AS orders_platform, orders.customer_name AS orders_customer_name, orders.customer_phone AS orders_customer_phone, orders.customer_email AS orders_customer_email, orders.customer_address AS orders_customer_address, orders.total_amount AS orders_total_amount, orders.items AS orders_items, orders.comment AS orders_comment, orders.status AS orders_status, orders.error_message AS orders_error_message, orders.created_at AS orders_created_at, orders.processed_at AS orders_processed_at 
+FROM orders) AS anon_1]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+[2025-12-24 15:49:15,176] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+  File "/var/www/order_aggregator/app/admin/views.py", line 23, in index
+    'total_orders': Order.query.count(),
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 3131, in count
+    self._legacy_from_self(col).enable_eagerloads(False).scalar()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2824, in scalar
+    ret = self.one()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2797, in one
+    return self._iter().one()  # type: ignore
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2846, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2246, in execute
+    return self._execute_internal(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2141, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1412, in execute
+    return meth(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/sql/elements.py", line 483, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1635, in _execute_clauseelement
+    ret = self._execute_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1844, in _execute_context
+    return self._exec_single_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1984, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 2339, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+[SQL: SELECT count(*) AS count_1 
+FROM (SELECT orders.id AS orders_id, orders.order_id AS orders_order_id, orders.platform AS orders_platform, orders.customer_name AS orders_customer_name, orders.customer_phone AS orders_customer_phone, orders.customer_email AS orders_customer_email, orders.customer_address AS orders_customer_address, orders.total_amount AS orders_total_amount, orders.items AS orders_items, orders.comment AS orders_comment, orders.status AS orders_status, orders.error_message AS orders_error_message, orders.created_at AS orders_created_at, orders.processed_at AS orders_processed_at 
+FROM orders) AS anon_1]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+[2025-12-24 15:49:56,696] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+  File "/var/www/order_aggregator/app/admin/views.py", line 23, in index
+    'total_orders': Order.query.count(),
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 3131, in count
+    self._legacy_from_self(col).enable_eagerloads(False).scalar()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2824, in scalar
+    ret = self.one()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2797, in one
+    return self._iter().one()  # type: ignore
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2846, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2246, in execute
+    return self._execute_internal(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2141, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1412, in execute
+    return meth(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/sql/elements.py", line 483, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1635, in _execute_clauseelement
+    ret = self._execute_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1844, in _execute_context
+    return self._exec_single_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1984, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 2339, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+[SQL: SELECT count(*) AS count_1 
+FROM (SELECT orders.id AS orders_id, orders.order_id AS orders_order_id, orders.platform AS orders_platform, orders.customer_name AS orders_customer_name, orders.customer_phone AS orders_customer_phone, orders.customer_email AS orders_customer_email, orders.customer_address AS orders_customer_address, orders.total_amount AS orders_total_amount, orders.items AS orders_items, orders.comment AS orders_comment, orders.status AS orders_status, orders.error_message AS orders_error_message, orders.created_at AS orders_created_at, orders.processed_at AS orders_processed_at 
+FROM orders) AS anon_1]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+[2025-12-24 16:02:16,547] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+  File "/var/www/order_aggregator/app/admin/views.py", line 23, in index
+    'total_orders': Order.query.count(),
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 3131, in count
+    self._legacy_from_self(col).enable_eagerloads(False).scalar()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2824, in scalar
+    ret = self.one()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2797, in one
+    return self._iter().one()  # type: ignore
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2846, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2246, in execute
+    return self._execute_internal(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2141, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1412, in execute
+    return meth(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/sql/elements.py", line 483, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1635, in _execute_clauseelement
+    ret = self._execute_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1844, in _execute_context
+    return self._exec_single_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1984, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 2339, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+[SQL: SELECT count(*) AS count_1 
+FROM (SELECT orders.id AS orders_id, orders.order_id AS orders_order_id, orders.platform AS orders_platform, orders.customer_name AS orders_customer_name, orders.customer_phone AS orders_customer_phone, orders.customer_email AS orders_customer_email, orders.customer_address AS orders_customer_address, orders.total_amount AS orders_total_amount, orders.items AS orders_items, orders.comment AS orders_comment, orders.status AS orders_status, orders.error_message AS orders_error_message, orders.created_at AS orders_created_at, orders.processed_at AS orders_processed_at 
+FROM orders) AS anon_1]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+[2025-12-24 16:02:17,702] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+  File "/var/www/order_aggregator/app/admin/views.py", line 23, in index
+    'total_orders': Order.query.count(),
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 3131, in count
+    self._legacy_from_self(col).enable_eagerloads(False).scalar()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2824, in scalar
+    ret = self.one()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2797, in one
+    return self._iter().one()  # type: ignore
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2846, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2246, in execute
+    return self._execute_internal(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2141, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1412, in execute
+    return meth(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/sql/elements.py", line 483, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1635, in _execute_clauseelement
+    ret = self._execute_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1844, in _execute_context
+    return self._exec_single_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1984, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 2339, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+[SQL: SELECT count(*) AS count_1 
+FROM (SELECT orders.id AS orders_id, orders.order_id AS orders_order_id, orders.platform AS orders_platform, orders.customer_name AS orders_customer_name, orders.customer_phone AS orders_customer_phone, orders.customer_email AS orders_customer_email, orders.customer_address AS orders_customer_address, orders.total_amount AS orders_total_amount, orders.items AS orders_items, orders.comment AS orders_comment, orders.status AS orders_status, orders.error_message AS orders_error_message, orders.created_at AS orders_created_at, orders.processed_at AS orders_processed_at 
+FROM orders) AS anon_1]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+[2025-12-24 16:06:40,386] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+  File "/var/www/order_aggregator/app/admin/views.py", line 23, in index
+    'total_orders': Order.query.count(),
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 3131, in count
+    self._legacy_from_self(col).enable_eagerloads(False).scalar()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2824, in scalar
+    ret = self.one()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2797, in one
+    return self._iter().one()  # type: ignore
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2846, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2246, in execute
+    return self._execute_internal(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2141, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1412, in execute
+    return meth(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/sql/elements.py", line 483, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1635, in _execute_clauseelement
+    ret = self._execute_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1844, in _execute_context
+    return self._exec_single_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1984, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 2339, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+[SQL: SELECT count(*) AS count_1 
+FROM (SELECT orders.id AS orders_id, orders.order_id AS orders_order_id, orders.platform AS orders_platform, orders.customer_name AS orders_customer_name, orders.customer_phone AS orders_customer_phone, orders.customer_email AS orders_customer_email, orders.customer_address AS orders_customer_address, orders.total_amount AS orders_total_amount, orders.items AS orders_items, orders.comment AS orders_comment, orders.status AS orders_status, orders.error_message AS orders_error_message, orders.created_at AS orders_created_at, orders.processed_at AS orders_processed_at 
+FROM orders) AS anon_1]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+[2025-12-24 16:07:14,491] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+  File "/var/www/order_aggregator/app/admin/views.py", line 23, in index
+    'total_orders': Order.query.count(),
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 3131, in count
+    self._legacy_from_self(col).enable_eagerloads(False).scalar()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2824, in scalar
+    ret = self.one()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2797, in one
+    return self._iter().one()  # type: ignore
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2846, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2246, in execute
+    return self._execute_internal(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2141, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1412, in execute
+    return meth(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/sql/elements.py", line 483, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1635, in _execute_clauseelement
+    ret = self._execute_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1844, in _execute_context
+    return self._exec_single_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1984, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 2339, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+[SQL: SELECT count(*) AS count_1 
+FROM (SELECT orders.id AS orders_id, orders.order_id AS orders_order_id, orders.platform AS orders_platform, orders.customer_name AS orders_customer_name, orders.customer_phone AS orders_customer_phone, orders.customer_email AS orders_customer_email, orders.customer_address AS orders_customer_address, orders.total_amount AS orders_total_amount, orders.items AS orders_items, orders.comment AS orders_comment, orders.status AS orders_status, orders.error_message AS orders_error_message, orders.created_at AS orders_created_at, orders.processed_at AS orders_processed_at 
+FROM orders) AS anon_1]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+[2025-12-24 16:18:49,274] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+  File "/var/www/order_aggregator/app/admin/views.py", line 23, in index
+    'total_orders': Order.query.count(),
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 3131, in count
+    self._legacy_from_self(col).enable_eagerloads(False).scalar()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2824, in scalar
+    ret = self.one()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2797, in one
+    return self._iter().one()  # type: ignore
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2846, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2246, in execute
+    return self._execute_internal(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2141, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1412, in execute
+    return meth(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/sql/elements.py", line 483, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1635, in _execute_clauseelement
+    ret = self._execute_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1844, in _execute_context
+    return self._exec_single_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1984, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 2339, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+[SQL: SELECT count(*) AS count_1 
+FROM (SELECT orders.id AS orders_id, orders.order_id AS orders_order_id, orders.platform AS orders_platform, orders.customer_name AS orders_customer_name, orders.customer_phone AS orders_customer_phone, orders.customer_email AS orders_customer_email, orders.customer_address AS orders_customer_address, orders.total_amount AS orders_total_amount, orders.items AS orders_items, orders.comment AS orders_comment, orders.status AS orders_status, orders.error_message AS orders_error_message, orders.created_at AS orders_created_at, orders.processed_at AS orders_processed_at 
+FROM orders) AS anon_1]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+[2025-12-24 16:21:35,112] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+  File "/var/www/order_aggregator/app/admin/views.py", line 23, in index
+    'total_orders': Order.query.count(),
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 3131, in count
+    self._legacy_from_self(col).enable_eagerloads(False).scalar()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2824, in scalar
+    ret = self.one()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2797, in one
+    return self._iter().one()  # type: ignore
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2846, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2246, in execute
+    return self._execute_internal(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2141, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1412, in execute
+    return meth(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/sql/elements.py", line 483, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1635, in _execute_clauseelement
+    ret = self._execute_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1844, in _execute_context
+    return self._exec_single_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1984, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 2339, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+[SQL: SELECT count(*) AS count_1 
+FROM (SELECT orders.id AS orders_id, orders.order_id AS orders_order_id, orders.platform AS orders_platform, orders.customer_name AS orders_customer_name, orders.customer_phone AS orders_customer_phone, orders.customer_email AS orders_customer_email, orders.customer_address AS orders_customer_address, orders.total_amount AS orders_total_amount, orders.items AS orders_items, orders.comment AS orders_comment, orders.status AS orders_status, orders.error_message AS orders_error_message, orders.created_at AS orders_created_at, orders.processed_at AS orders_processed_at 
+FROM orders) AS anon_1]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+[2025-12-24 16:21:36,320] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedColumn: column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+  File "/var/www/order_aggregator/app/admin/views.py", line 23, in index
+    'total_orders': Order.query.count(),
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 3131, in count
+    self._legacy_from_self(col).enable_eagerloads(False).scalar()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2824, in scalar
+    ret = self.one()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2797, in one
+    return self._iter().one()  # type: ignore
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 2846, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2246, in execute
+    return self._execute_internal(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2141, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/orm/context.py", line 293, in orm_execute_statement
+    result = conn.execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1412, in execute
+    return meth(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/sql/elements.py", line 483, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1635, in _execute_clauseelement
+    ret = self._execute_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1844, in _execute_context
+    return self._exec_single_context(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1984, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 2339, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1965, in _exec_single_context
+    self.dialect.do_execute(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 921, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column orders.order_id does not exist
+LINE 2: FROM (SELECT orders.id AS orders_id, orders.order_id AS orde...
+                                             ^
+
+[SQL: SELECT count(*) AS count_1 
+FROM (SELECT orders.id AS orders_id, orders.order_id AS orders_order_id, orders.platform AS orders_platform, orders.customer_name AS orders_customer_name, orders.customer_phone AS orders_customer_phone, orders.customer_email AS orders_customer_email, orders.customer_address AS orders_customer_address, orders.total_amount AS orders_total_amount, orders.items AS orders_items, orders.comment AS orders_comment, orders.status AS orders_status, orders.error_message AS orders_error_message, orders.created_at AS orders_created_at, orders.processed_at AS orders_processed_at 
+FROM orders) AS anon_1]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+[2025-12-24 16:24:23 +0300] [177] [ERROR] Worker (pid:307) was sent SIGTERM!
+[2025-12-24 17:09:14 +0300] [1218] [ERROR] Worker (pid:1220) was sent SIGTERM!
+[2025-12-24 17:30:09 +0300] [1927] [ERROR] Worker (pid:1929) was sent SIGTERM!
+[2025-12-24 17:30:18 +0300] [1985] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:30:18 +0300] [1985] [ERROR] Retrying in 1 second.
+[2025-12-24 17:30:19 +0300] [1985] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:30:19 +0300] [1985] [ERROR] Retrying in 1 second.
+[2025-12-24 17:30:20 +0300] [1985] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:30:20 +0300] [1985] [ERROR] Retrying in 1 second.
+[2025-12-24 17:30:21 +0300] [1985] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:30:21 +0300] [1985] [ERROR] Retrying in 1 second.
+[2025-12-24 17:30:22 +0300] [1985] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:30:22 +0300] [1985] [ERROR] Retrying in 1 second.
+[2025-12-24 17:30:23 +0300] [1985] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:30:35 +0300] [1989] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:30:35 +0300] [1989] [ERROR] Retrying in 1 second.
+[2025-12-24 17:30:36 +0300] [1989] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:30:36 +0300] [1989] [ERROR] Retrying in 1 second.
+[2025-12-24 17:30:37 +0300] [1989] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:30:37 +0300] [1989] [ERROR] Retrying in 1 second.
+[2025-12-24 17:30:38 +0300] [1989] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:30:38 +0300] [1989] [ERROR] Retrying in 1 second.
+[2025-12-24 17:30:39 +0300] [1989] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:30:39 +0300] [1989] [ERROR] Retrying in 1 second.
+[2025-12-24 17:30:40 +0300] [1989] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:30:48 +0300] [1996] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:30:48 +0300] [1996] [ERROR] Retrying in 1 second.
+[2025-12-24 17:30:49 +0300] [1996] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:30:49 +0300] [1996] [ERROR] Retrying in 1 second.
+[2025-12-24 17:30:50 +0300] [1996] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:30:50 +0300] [1996] [ERROR] Retrying in 1 second.
+[2025-12-24 17:30:51 +0300] [1996] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:30:51 +0300] [1996] [ERROR] Retrying in 1 second.
+[2025-12-24 17:30:52 +0300] [1996] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:30:52 +0300] [1996] [ERROR] Retrying in 1 second.
+[2025-12-24 17:30:53 +0300] [1996] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:31:04 +0300] [2006] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:31:04 +0300] [2006] [ERROR] Retrying in 1 second.
+[2025-12-24 17:31:06 +0300] [2006] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:31:06 +0300] [2006] [ERROR] Retrying in 1 second.
+[2025-12-24 17:31:07 +0300] [2006] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:31:07 +0300] [2006] [ERROR] Retrying in 1 second.
+[2025-12-24 17:31:08 +0300] [2006] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:31:08 +0300] [2006] [ERROR] Retrying in 1 second.
+[2025-12-24 17:31:09 +0300] [2006] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:31:09 +0300] [2006] [ERROR] Retrying in 1 second.
+[2025-12-24 17:31:10 +0300] [2006] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:31:18 +0300] [2016] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:31:18 +0300] [2016] [ERROR] Retrying in 1 second.
+[2025-12-24 17:31:19 +0300] [2016] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:31:19 +0300] [2016] [ERROR] Retrying in 1 second.
+[2025-12-24 17:31:20 +0300] [2016] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:31:20 +0300] [2016] [ERROR] Retrying in 1 second.
+[2025-12-24 17:31:21 +0300] [2016] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:31:21 +0300] [2016] [ERROR] Retrying in 1 second.
+[2025-12-24 17:31:23 +0300] [2016] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:31:23 +0300] [2016] [ERROR] Retrying in 1 second.
+[2025-12-24 17:31:24 +0300] [2016] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:31:35 +0300] [2021] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:31:35 +0300] [2021] [ERROR] Retrying in 1 second.
+[2025-12-24 17:31:36 +0300] [2021] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:31:36 +0300] [2021] [ERROR] Retrying in 1 second.
+[2025-12-24 17:31:37 +0300] [2021] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:31:37 +0300] [2021] [ERROR] Retrying in 1 second.
+[2025-12-24 17:31:38 +0300] [2021] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:31:38 +0300] [2021] [ERROR] Retrying in 1 second.
+[2025-12-24 17:31:39 +0300] [2021] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:31:39 +0300] [2021] [ERROR] Retrying in 1 second.
+[2025-12-24 17:31:40 +0300] [2021] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:31:49 +0300] [2028] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:31:49 +0300] [2028] [ERROR] Retrying in 1 second.
+[2025-12-24 17:31:50 +0300] [2028] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:31:50 +0300] [2028] [ERROR] Retrying in 1 second.
+[2025-12-24 17:31:51 +0300] [2028] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:31:51 +0300] [2028] [ERROR] Retrying in 1 second.
+[2025-12-24 17:31:52 +0300] [2028] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:31:52 +0300] [2028] [ERROR] Retrying in 1 second.
+[2025-12-24 17:31:53 +0300] [2028] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:31:53 +0300] [2028] [ERROR] Retrying in 1 second.
+[2025-12-24 17:31:54 +0300] [2028] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:32:05 +0300] [2032] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:32:05 +0300] [2032] [ERROR] Retrying in 1 second.
+[2025-12-24 17:32:06 +0300] [2032] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:32:06 +0300] [2032] [ERROR] Retrying in 1 second.
+[2025-12-24 17:32:07 +0300] [2032] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:32:07 +0300] [2032] [ERROR] Retrying in 1 second.
+[2025-12-24 17:32:08 +0300] [2032] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:32:08 +0300] [2032] [ERROR] Retrying in 1 second.
+[2025-12-24 17:32:09 +0300] [2032] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:32:09 +0300] [2032] [ERROR] Retrying in 1 second.
+[2025-12-24 17:32:10 +0300] [2032] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:32:20 +0300] [2039] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:32:20 +0300] [2039] [ERROR] Retrying in 1 second.
+[2025-12-24 17:32:21 +0300] [2039] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:32:21 +0300] [2039] [ERROR] Retrying in 1 second.
+[2025-12-24 17:32:22 +0300] [2039] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:32:22 +0300] [2039] [ERROR] Retrying in 1 second.
+[2025-12-24 17:32:23 +0300] [2039] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:32:23 +0300] [2039] [ERROR] Retrying in 1 second.
+[2025-12-24 17:32:24 +0300] [2039] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:32:24 +0300] [2039] [ERROR] Retrying in 1 second.
+[2025-12-24 17:32:25 +0300] [2039] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:32:37 +0300] [2043] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:32:37 +0300] [2043] [ERROR] Retrying in 1 second.
+[2025-12-24 17:32:38 +0300] [2043] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:32:38 +0300] [2043] [ERROR] Retrying in 1 second.
+[2025-12-24 17:32:39 +0300] [2043] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:32:39 +0300] [2043] [ERROR] Retrying in 1 second.
+[2025-12-24 17:32:40 +0300] [2043] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:32:40 +0300] [2043] [ERROR] Retrying in 1 second.
+[2025-12-24 17:32:38 +0300] [2043] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:32:38 +0300] [2043] [ERROR] Retrying in 1 second.
+[2025-12-24 17:32:39 +0300] [2043] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:32:51 +0300] [2048] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:32:51 +0300] [2048] [ERROR] Retrying in 1 second.
+[2025-12-24 17:32:52 +0300] [2048] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:32:52 +0300] [2048] [ERROR] Retrying in 1 second.
+[2025-12-24 17:32:53 +0300] [2048] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:32:53 +0300] [2048] [ERROR] Retrying in 1 second.
+[2025-12-24 17:32:54 +0300] [2048] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:32:54 +0300] [2048] [ERROR] Retrying in 1 second.
+[2025-12-24 17:32:55 +0300] [2048] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:32:55 +0300] [2048] [ERROR] Retrying in 1 second.
+[2025-12-24 17:32:56 +0300] [2048] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:33:07 +0300] [2052] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:33:07 +0300] [2052] [ERROR] Retrying in 1 second.
+[2025-12-24 17:33:08 +0300] [2052] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:33:08 +0300] [2052] [ERROR] Retrying in 1 second.
+[2025-12-24 17:33:09 +0300] [2052] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:33:09 +0300] [2052] [ERROR] Retrying in 1 second.
+[2025-12-24 17:33:10 +0300] [2052] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:33:10 +0300] [2052] [ERROR] Retrying in 1 second.
+[2025-12-24 17:33:08 +0300] [2052] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:33:08 +0300] [2052] [ERROR] Retrying in 1 second.
+[2025-12-24 17:33:09 +0300] [2052] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:33:20 +0300] [2064] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:33:20 +0300] [2064] [ERROR] Retrying in 1 second.
+[2025-12-24 17:33:21 +0300] [2064] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:33:21 +0300] [2064] [ERROR] Retrying in 1 second.
+[2025-12-24 17:33:22 +0300] [2064] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:33:22 +0300] [2064] [ERROR] Retrying in 1 second.
+[2025-12-24 17:33:24 +0300] [2064] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:33:24 +0300] [2064] [ERROR] Retrying in 1 second.
+[2025-12-24 17:33:25 +0300] [2064] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:33:25 +0300] [2064] [ERROR] Retrying in 1 second.
+[2025-12-24 17:33:26 +0300] [2064] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:33:37 +0300] [2068] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:33:37 +0300] [2068] [ERROR] Retrying in 1 second.
+[2025-12-24 17:33:38 +0300] [2068] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:33:38 +0300] [2068] [ERROR] Retrying in 1 second.
+[2025-12-24 17:33:39 +0300] [2068] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:33:39 +0300] [2068] [ERROR] Retrying in 1 second.
+[2025-12-24 17:33:40 +0300] [2068] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:33:40 +0300] [2068] [ERROR] Retrying in 1 second.
+[2025-12-24 17:33:38 +0300] [2068] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:33:38 +0300] [2068] [ERROR] Retrying in 1 second.
+[2025-12-24 17:33:39 +0300] [2068] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:33:51 +0300] [2073] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:33:51 +0300] [2073] [ERROR] Retrying in 1 second.
+[2025-12-24 17:33:52 +0300] [2073] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:33:52 +0300] [2073] [ERROR] Retrying in 1 second.
+[2025-12-24 17:33:53 +0300] [2073] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:33:53 +0300] [2073] [ERROR] Retrying in 1 second.
+[2025-12-24 17:33:54 +0300] [2073] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:33:54 +0300] [2073] [ERROR] Retrying in 1 second.
+[2025-12-24 17:33:55 +0300] [2073] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:33:55 +0300] [2073] [ERROR] Retrying in 1 second.
+[2025-12-24 17:33:56 +0300] [2073] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:34:07 +0300] [2077] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:34:07 +0300] [2077] [ERROR] Retrying in 1 second.
+[2025-12-24 17:34:08 +0300] [2077] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:34:08 +0300] [2077] [ERROR] Retrying in 1 second.
+[2025-12-24 17:34:10 +0300] [2077] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:34:10 +0300] [2077] [ERROR] Retrying in 1 second.
+[2025-12-24 17:34:08 +0300] [2077] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:34:08 +0300] [2077] [ERROR] Retrying in 1 second.
+[2025-12-24 17:34:09 +0300] [2077] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:34:09 +0300] [2077] [ERROR] Retrying in 1 second.
+[2025-12-24 17:34:10 +0300] [2077] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:34:22 +0300] [2082] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:34:22 +0300] [2082] [ERROR] Retrying in 1 second.
+[2025-12-24 17:34:23 +0300] [2082] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:34:23 +0300] [2082] [ERROR] Retrying in 1 second.
+[2025-12-24 17:34:24 +0300] [2082] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:34:24 +0300] [2082] [ERROR] Retrying in 1 second.
+[2025-12-24 17:34:25 +0300] [2082] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:34:25 +0300] [2082] [ERROR] Retrying in 1 second.
+[2025-12-24 17:34:26 +0300] [2082] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:34:26 +0300] [2082] [ERROR] Retrying in 1 second.
+[2025-12-24 17:34:27 +0300] [2082] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:34:39 +0300] [2086] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:34:39 +0300] [2086] [ERROR] Retrying in 1 second.
+[2025-12-24 17:34:38 +0300] [2086] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:34:38 +0300] [2086] [ERROR] Retrying in 1 second.
+[2025-12-24 17:34:39 +0300] [2086] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:34:39 +0300] [2086] [ERROR] Retrying in 1 second.
+[2025-12-24 17:34:40 +0300] [2086] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:34:40 +0300] [2086] [ERROR] Retrying in 1 second.
+[2025-12-24 17:34:41 +0300] [2086] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:34:41 +0300] [2086] [ERROR] Retrying in 1 second.
+[2025-12-24 17:34:42 +0300] [2086] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:34:53 +0300] [2091] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:34:53 +0300] [2091] [ERROR] Retrying in 1 second.
+[2025-12-24 17:34:54 +0300] [2091] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:34:54 +0300] [2091] [ERROR] Retrying in 1 second.
+[2025-12-24 17:34:55 +0300] [2091] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:34:55 +0300] [2091] [ERROR] Retrying in 1 second.
+[2025-12-24 17:34:56 +0300] [2091] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:34:56 +0300] [2091] [ERROR] Retrying in 1 second.
+[2025-12-24 17:34:57 +0300] [2091] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:34:57 +0300] [2091] [ERROR] Retrying in 1 second.
+[2025-12-24 17:34:58 +0300] [2091] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:35:08 +0300] [2099] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:35:08 +0300] [2099] [ERROR] Retrying in 1 second.
+[2025-12-24 17:35:09 +0300] [2099] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:35:09 +0300] [2099] [ERROR] Retrying in 1 second.
+[2025-12-24 17:35:10 +0300] [2099] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:35:10 +0300] [2099] [ERROR] Retrying in 1 second.
+[2025-12-24 17:35:11 +0300] [2099] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:35:11 +0300] [2099] [ERROR] Retrying in 1 second.
+[2025-12-24 17:35:12 +0300] [2099] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:35:12 +0300] [2099] [ERROR] Retrying in 1 second.
+[2025-12-24 17:35:13 +0300] [2099] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:35:25 +0300] [2107] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:35:25 +0300] [2107] [ERROR] Retrying in 1 second.
+[2025-12-24 17:35:26 +0300] [2107] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:35:26 +0300] [2107] [ERROR] Retrying in 1 second.
+[2025-12-24 17:35:27 +0300] [2107] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:35:27 +0300] [2107] [ERROR] Retrying in 1 second.
+[2025-12-24 17:35:28 +0300] [2107] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:35:28 +0300] [2107] [ERROR] Retrying in 1 second.
+[2025-12-24 17:35:29 +0300] [2107] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:35:29 +0300] [2107] [ERROR] Retrying in 1 second.
+[2025-12-24 17:35:31 +0300] [2107] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:35:39 +0300] [2112] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:35:39 +0300] [2112] [ERROR] Retrying in 1 second.
+[2025-12-24 17:35:40 +0300] [2112] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:35:40 +0300] [2112] [ERROR] Retrying in 1 second.
+[2025-12-24 17:35:41 +0300] [2112] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:35:41 +0300] [2112] [ERROR] Retrying in 1 second.
+[2025-12-24 17:35:42 +0300] [2112] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:35:42 +0300] [2112] [ERROR] Retrying in 1 second.
+[2025-12-24 17:35:43 +0300] [2112] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:35:43 +0300] [2112] [ERROR] Retrying in 1 second.
+[2025-12-24 17:35:44 +0300] [2112] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:35:56 +0300] [2116] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:35:56 +0300] [2116] [ERROR] Retrying in 1 second.
+[2025-12-24 17:35:57 +0300] [2116] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:35:57 +0300] [2116] [ERROR] Retrying in 1 second.
+[2025-12-24 17:35:58 +0300] [2116] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:35:58 +0300] [2116] [ERROR] Retrying in 1 second.
+[2025-12-24 17:35:59 +0300] [2116] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:35:59 +0300] [2116] [ERROR] Retrying in 1 second.
+[2025-12-24 17:36:00 +0300] [2116] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:36:00 +0300] [2116] [ERROR] Retrying in 1 second.
+[2025-12-24 17:36:01 +0300] [2116] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:36:09 +0300] [2118] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:36:09 +0300] [2118] [ERROR] Retrying in 1 second.
+[2025-12-24 17:36:10 +0300] [2118] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:36:10 +0300] [2118] [ERROR] Retrying in 1 second.
+[2025-12-24 17:36:11 +0300] [2118] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:36:11 +0300] [2118] [ERROR] Retrying in 1 second.
+[2025-12-24 17:36:12 +0300] [2118] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:36:12 +0300] [2118] [ERROR] Retrying in 1 second.
+[2025-12-24 17:36:13 +0300] [2118] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:36:13 +0300] [2118] [ERROR] Retrying in 1 second.
+[2025-12-24 17:36:14 +0300] [2118] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:36:25 +0300] [2125] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:36:25 +0300] [2125] [ERROR] Retrying in 1 second.
+[2025-12-24 17:36:26 +0300] [2125] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:36:26 +0300] [2125] [ERROR] Retrying in 1 second.
+[2025-12-24 17:36:28 +0300] [2125] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:36:28 +0300] [2125] [ERROR] Retrying in 1 second.
+[2025-12-24 17:36:29 +0300] [2125] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:36:29 +0300] [2125] [ERROR] Retrying in 1 second.
+[2025-12-24 17:36:30 +0300] [2125] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:36:30 +0300] [2125] [ERROR] Retrying in 1 second.
+[2025-12-24 17:36:31 +0300] [2125] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:36:39 +0300] [2130] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:36:39 +0300] [2130] [ERROR] Retrying in 1 second.
+[2025-12-24 17:36:40 +0300] [2130] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:36:40 +0300] [2130] [ERROR] Retrying in 1 second.
+[2025-12-24 17:36:41 +0300] [2130] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:36:41 +0300] [2130] [ERROR] Retrying in 1 second.
+[2025-12-24 17:36:42 +0300] [2130] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:36:42 +0300] [2130] [ERROR] Retrying in 1 second.
+[2025-12-24 17:36:43 +0300] [2130] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:36:43 +0300] [2130] [ERROR] Retrying in 1 second.
+[2025-12-24 17:36:45 +0300] [2130] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:36:56 +0300] [2133] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:36:56 +0300] [2133] [ERROR] Retrying in 1 second.
+[2025-12-24 17:36:57 +0300] [2133] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:36:57 +0300] [2133] [ERROR] Retrying in 1 second.
+[2025-12-24 17:36:58 +0300] [2133] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:36:58 +0300] [2133] [ERROR] Retrying in 1 second.
+[2025-12-24 17:36:59 +0300] [2133] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:36:59 +0300] [2133] [ERROR] Retrying in 1 second.
+[2025-12-24 17:37:00 +0300] [2133] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:37:00 +0300] [2133] [ERROR] Retrying in 1 second.
+[2025-12-24 17:37:01 +0300] [2133] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:37:10 +0300] [2137] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:37:10 +0300] [2137] [ERROR] Retrying in 1 second.
+[2025-12-24 17:37:11 +0300] [2137] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:37:11 +0300] [2137] [ERROR] Retrying in 1 second.
+[2025-12-24 17:37:12 +0300] [2137] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:37:12 +0300] [2137] [ERROR] Retrying in 1 second.
+[2025-12-24 17:37:13 +0300] [2137] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:37:13 +0300] [2137] [ERROR] Retrying in 1 second.
+[2025-12-24 17:37:14 +0300] [2137] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:37:14 +0300] [2137] [ERROR] Retrying in 1 second.
+[2025-12-24 17:37:15 +0300] [2137] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:37:26 +0300] [2144] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:37:26 +0300] [2144] [ERROR] Retrying in 1 second.
+[2025-12-24 17:37:27 +0300] [2144] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:37:27 +0300] [2144] [ERROR] Retrying in 1 second.
+[2025-12-24 17:37:28 +0300] [2144] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:37:28 +0300] [2144] [ERROR] Retrying in 1 second.
+[2025-12-24 17:37:29 +0300] [2144] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:37:29 +0300] [2144] [ERROR] Retrying in 1 second.
+[2025-12-24 17:37:30 +0300] [2144] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:37:30 +0300] [2144] [ERROR] Retrying in 1 second.
+[2025-12-24 17:37:31 +0300] [2144] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:37:39 +0300] [2148] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:37:39 +0300] [2148] [ERROR] Retrying in 1 second.
+[2025-12-24 17:37:41 +0300] [2148] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:37:41 +0300] [2148] [ERROR] Retrying in 1 second.
+[2025-12-24 17:37:42 +0300] [2148] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:37:42 +0300] [2148] [ERROR] Retrying in 1 second.
+[2025-12-24 17:37:43 +0300] [2148] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:37:43 +0300] [2148] [ERROR] Retrying in 1 second.
+[2025-12-24 17:37:44 +0300] [2148] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:37:44 +0300] [2148] [ERROR] Retrying in 1 second.
+[2025-12-24 17:37:45 +0300] [2148] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:37:56 +0300] [2153] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:37:56 +0300] [2153] [ERROR] Retrying in 1 second.
+[2025-12-24 17:37:57 +0300] [2153] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:37:57 +0300] [2153] [ERROR] Retrying in 1 second.
+[2025-12-24 17:37:58 +0300] [2153] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:37:58 +0300] [2153] [ERROR] Retrying in 1 second.
+[2025-12-24 17:37:59 +0300] [2153] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:37:59 +0300] [2153] [ERROR] Retrying in 1 second.
+[2025-12-24 17:38:00 +0300] [2153] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:38:00 +0300] [2153] [ERROR] Retrying in 1 second.
+[2025-12-24 17:38:01 +0300] [2153] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:38:10 +0300] [2157] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:38:10 +0300] [2157] [ERROR] Retrying in 1 second.
+[2025-12-24 17:38:11 +0300] [2157] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:38:11 +0300] [2157] [ERROR] Retrying in 1 second.
+[2025-12-24 17:38:12 +0300] [2157] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:38:12 +0300] [2157] [ERROR] Retrying in 1 second.
+[2025-12-24 17:38:13 +0300] [2157] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:38:13 +0300] [2157] [ERROR] Retrying in 1 second.
+[2025-12-24 17:38:14 +0300] [2157] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:38:14 +0300] [2157] [ERROR] Retrying in 1 second.
+[2025-12-24 17:38:15 +0300] [2157] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:38:26 +0300] [2164] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:38:26 +0300] [2164] [ERROR] Retrying in 1 second.
+[2025-12-24 17:38:27 +0300] [2164] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:38:27 +0300] [2164] [ERROR] Retrying in 1 second.
+[2025-12-24 17:38:28 +0300] [2164] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:38:28 +0300] [2164] [ERROR] Retrying in 1 second.
+[2025-12-24 17:38:29 +0300] [2164] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:38:29 +0300] [2164] [ERROR] Retrying in 1 second.
+[2025-12-24 17:38:30 +0300] [2164] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:38:30 +0300] [2164] [ERROR] Retrying in 1 second.
+[2025-12-24 17:38:31 +0300] [2164] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:38:40 +0300] [2168] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:38:40 +0300] [2168] [ERROR] Retrying in 1 second.
+[2025-12-24 17:38:41 +0300] [2168] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:38:41 +0300] [2168] [ERROR] Retrying in 1 second.
+[2025-12-24 17:38:42 +0300] [2168] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:38:42 +0300] [2168] [ERROR] Retrying in 1 second.
+[2025-12-24 17:38:43 +0300] [2168] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:38:43 +0300] [2168] [ERROR] Retrying in 1 second.
+[2025-12-24 17:38:44 +0300] [2168] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:38:44 +0300] [2168] [ERROR] Retrying in 1 second.
+[2025-12-24 17:38:45 +0300] [2168] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:38:56 +0300] [2171] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:38:56 +0300] [2171] [ERROR] Retrying in 1 second.
+[2025-12-24 17:38:57 +0300] [2171] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:38:57 +0300] [2171] [ERROR] Retrying in 1 second.
+[2025-12-24 17:38:58 +0300] [2171] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:38:58 +0300] [2171] [ERROR] Retrying in 1 second.
+[2025-12-24 17:38:59 +0300] [2171] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:38:59 +0300] [2171] [ERROR] Retrying in 1 second.
+[2025-12-24 17:39:00 +0300] [2171] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:39:00 +0300] [2171] [ERROR] Retrying in 1 second.
+[2025-12-24 17:39:01 +0300] [2171] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:39:10 +0300] [2179] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:39:10 +0300] [2179] [ERROR] Retrying in 1 second.
+[2025-12-24 17:39:11 +0300] [2179] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:39:11 +0300] [2179] [ERROR] Retrying in 1 second.
+[2025-12-24 17:39:12 +0300] [2179] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:39:12 +0300] [2179] [ERROR] Retrying in 1 second.
+[2025-12-24 17:39:13 +0300] [2179] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:39:13 +0300] [2179] [ERROR] Retrying in 1 second.
+[2025-12-24 17:39:14 +0300] [2179] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:39:14 +0300] [2179] [ERROR] Retrying in 1 second.
+[2025-12-24 17:39:15 +0300] [2179] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:39:26 +0300] [2186] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:39:26 +0300] [2186] [ERROR] Retrying in 1 second.
+[2025-12-24 17:39:27 +0300] [2186] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:39:27 +0300] [2186] [ERROR] Retrying in 1 second.
+[2025-12-24 17:39:28 +0300] [2186] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:39:28 +0300] [2186] [ERROR] Retrying in 1 second.
+[2025-12-24 17:39:29 +0300] [2186] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:39:29 +0300] [2186] [ERROR] Retrying in 1 second.
+[2025-12-24 17:39:30 +0300] [2186] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:39:30 +0300] [2186] [ERROR] Retrying in 1 second.
+[2025-12-24 17:39:31 +0300] [2186] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:39:40 +0300] [2220] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:39:40 +0300] [2220] [ERROR] Retrying in 1 second.
+[2025-12-24 17:39:41 +0300] [2220] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:39:41 +0300] [2220] [ERROR] Retrying in 1 second.
+[2025-12-24 17:39:42 +0300] [2220] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:39:42 +0300] [2220] [ERROR] Retrying in 1 second.
+[2025-12-24 17:39:43 +0300] [2220] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:39:43 +0300] [2220] [ERROR] Retrying in 1 second.
+[2025-12-24 17:39:44 +0300] [2220] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:39:44 +0300] [2220] [ERROR] Retrying in 1 second.
+[2025-12-24 17:39:45 +0300] [2220] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:39:56 +0300] [2225] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:39:56 +0300] [2225] [ERROR] Retrying in 1 second.
+[2025-12-24 17:39:57 +0300] [2225] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:39:57 +0300] [2225] [ERROR] Retrying in 1 second.
+[2025-12-24 17:39:58 +0300] [2225] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:39:58 +0300] [2225] [ERROR] Retrying in 1 second.
+[2025-12-24 17:39:59 +0300] [2225] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:39:59 +0300] [2225] [ERROR] Retrying in 1 second.
+[2025-12-24 17:40:00 +0300] [2225] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:40:00 +0300] [2225] [ERROR] Retrying in 1 second.
+[2025-12-24 17:40:01 +0300] [2225] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:40:10 +0300] [2227] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:40:10 +0300] [2227] [ERROR] Retrying in 1 second.
+[2025-12-24 17:40:11 +0300] [2227] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:40:11 +0300] [2227] [ERROR] Retrying in 1 second.
+[2025-12-24 17:40:12 +0300] [2227] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:40:12 +0300] [2227] [ERROR] Retrying in 1 second.
+[2025-12-24 17:40:13 +0300] [2227] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:40:13 +0300] [2227] [ERROR] Retrying in 1 second.
+[2025-12-24 17:40:14 +0300] [2227] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:40:14 +0300] [2227] [ERROR] Retrying in 1 second.
+[2025-12-24 17:40:15 +0300] [2227] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:40:26 +0300] [2234] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:40:26 +0300] [2234] [ERROR] Retrying in 1 second.
+[2025-12-24 17:40:27 +0300] [2234] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:40:27 +0300] [2234] [ERROR] Retrying in 1 second.
+[2025-12-24 17:40:28 +0300] [2234] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:40:28 +0300] [2234] [ERROR] Retrying in 1 second.
+[2025-12-24 17:40:29 +0300] [2234] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:40:29 +0300] [2234] [ERROR] Retrying in 1 second.
+[2025-12-24 17:40:30 +0300] [2234] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:40:30 +0300] [2234] [ERROR] Retrying in 1 second.
+[2025-12-24 17:40:31 +0300] [2234] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:40:40 +0300] [2238] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:40:40 +0300] [2238] [ERROR] Retrying in 1 second.
+[2025-12-24 17:40:41 +0300] [2238] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:40:41 +0300] [2238] [ERROR] Retrying in 1 second.
+[2025-12-24 17:40:42 +0300] [2238] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:40:42 +0300] [2238] [ERROR] Retrying in 1 second.
+[2025-12-24 17:40:43 +0300] [2238] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:40:43 +0300] [2238] [ERROR] Retrying in 1 second.
+[2025-12-24 17:40:44 +0300] [2238] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:40:44 +0300] [2238] [ERROR] Retrying in 1 second.
+[2025-12-24 17:40:45 +0300] [2238] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:40:56 +0300] [2241] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:40:56 +0300] [2241] [ERROR] Retrying in 1 second.
+[2025-12-24 17:40:57 +0300] [2241] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:40:57 +0300] [2241] [ERROR] Retrying in 1 second.
+[2025-12-24 17:40:59 +0300] [2241] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:40:59 +0300] [2241] [ERROR] Retrying in 1 second.
+[2025-12-24 17:41:00 +0300] [2241] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:41:00 +0300] [2241] [ERROR] Retrying in 1 second.
+[2025-12-24 17:41:01 +0300] [2241] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:41:01 +0300] [2241] [ERROR] Retrying in 1 second.
+[2025-12-24 17:41:02 +0300] [2241] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:41:11 +0300] [2246] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:41:11 +0300] [2246] [ERROR] Retrying in 1 second.
+[2025-12-24 17:41:12 +0300] [2246] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:41:12 +0300] [2246] [ERROR] Retrying in 1 second.
+[2025-12-24 17:41:13 +0300] [2246] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:41:13 +0300] [2246] [ERROR] Retrying in 1 second.
+[2025-12-24 17:41:14 +0300] [2246] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:41:14 +0300] [2246] [ERROR] Retrying in 1 second.
+[2025-12-24 17:41:15 +0300] [2246] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:41:15 +0300] [2246] [ERROR] Retrying in 1 second.
+[2025-12-24 17:41:16 +0300] [2246] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:41:27 +0300] [2260] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:41:27 +0300] [2260] [ERROR] Retrying in 1 second.
+[2025-12-24 17:41:28 +0300] [2260] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:41:28 +0300] [2260] [ERROR] Retrying in 1 second.
+[2025-12-24 17:41:29 +0300] [2260] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:41:29 +0300] [2260] [ERROR] Retrying in 1 second.
+[2025-12-24 17:41:30 +0300] [2260] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:41:30 +0300] [2260] [ERROR] Retrying in 1 second.
+[2025-12-24 17:41:31 +0300] [2260] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:41:31 +0300] [2260] [ERROR] Retrying in 1 second.
+[2025-12-24 17:41:32 +0300] [2260] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:41:40 +0300] [2269] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:41:40 +0300] [2269] [ERROR] Retrying in 1 second.
+[2025-12-24 17:41:42 +0300] [2269] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:41:42 +0300] [2269] [ERROR] Retrying in 1 second.
+[2025-12-24 17:41:43 +0300] [2269] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:41:43 +0300] [2269] [ERROR] Retrying in 1 second.
+[2025-12-24 17:41:44 +0300] [2269] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:41:44 +0300] [2269] [ERROR] Retrying in 1 second.
+[2025-12-24 17:41:45 +0300] [2269] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:41:45 +0300] [2269] [ERROR] Retrying in 1 second.
+[2025-12-24 17:41:46 +0300] [2269] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:41:57 +0300] [2281] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:41:57 +0300] [2281] [ERROR] Retrying in 1 second.
+[2025-12-24 17:41:58 +0300] [2281] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:41:58 +0300] [2281] [ERROR] Retrying in 1 second.
+[2025-12-24 17:41:59 +0300] [2281] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:41:59 +0300] [2281] [ERROR] Retrying in 1 second.
+[2025-12-24 17:42:00 +0300] [2281] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:42:00 +0300] [2281] [ERROR] Retrying in 1 second.
+[2025-12-24 17:42:01 +0300] [2281] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:42:01 +0300] [2281] [ERROR] Retrying in 1 second.
+[2025-12-24 17:42:02 +0300] [2281] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:42:09 +0300] [2322] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:42:09 +0300] [2322] [ERROR] Retrying in 1 second.
+[2025-12-24 17:42:10 +0300] [2322] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:42:10 +0300] [2322] [ERROR] Retrying in 1 second.
+[2025-12-24 17:42:11 +0300] [2322] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:42:11 +0300] [2322] [ERROR] Retrying in 1 second.
+[2025-12-24 17:42:12 +0300] [2322] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:42:12 +0300] [2322] [ERROR] Retrying in 1 second.
+[2025-12-24 17:42:13 +0300] [2322] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:42:13 +0300] [2322] [ERROR] Retrying in 1 second.
+[2025-12-24 17:42:14 +0300] [2322] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:42:25 +0300] [2336] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:42:25 +0300] [2336] [ERROR] Retrying in 1 second.
+[2025-12-24 17:42:26 +0300] [2336] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:42:26 +0300] [2336] [ERROR] Retrying in 1 second.
+[2025-12-24 17:42:28 +0300] [2336] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:42:28 +0300] [2336] [ERROR] Retrying in 1 second.
+[2025-12-24 17:42:29 +0300] [2336] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:42:29 +0300] [2336] [ERROR] Retrying in 1 second.
+[2025-12-24 17:42:30 +0300] [2336] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:42:30 +0300] [2336] [ERROR] Retrying in 1 second.
+[2025-12-24 17:42:31 +0300] [2336] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:42:39 +0300] [2343] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:42:39 +0300] [2343] [ERROR] Retrying in 1 second.
+[2025-12-24 17:42:40 +0300] [2343] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:42:40 +0300] [2343] [ERROR] Retrying in 1 second.
+[2025-12-24 17:42:41 +0300] [2343] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:42:41 +0300] [2343] [ERROR] Retrying in 1 second.
+[2025-12-24 17:42:42 +0300] [2343] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:42:42 +0300] [2343] [ERROR] Retrying in 1 second.
+[2025-12-24 17:42:43 +0300] [2343] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:42:43 +0300] [2343] [ERROR] Retrying in 1 second.
+[2025-12-24 17:42:44 +0300] [2343] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:42:56 +0300] [2346] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:42:56 +0300] [2346] [ERROR] Retrying in 1 second.
+[2025-12-24 17:42:57 +0300] [2346] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:42:57 +0300] [2346] [ERROR] Retrying in 1 second.
+[2025-12-24 17:42:58 +0300] [2346] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:42:58 +0300] [2346] [ERROR] Retrying in 1 second.
+[2025-12-24 17:42:59 +0300] [2346] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:42:59 +0300] [2346] [ERROR] Retrying in 1 second.
+[2025-12-24 17:43:00 +0300] [2346] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:43:00 +0300] [2346] [ERROR] Retrying in 1 second.
+[2025-12-24 17:43:01 +0300] [2346] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:43:09 +0300] [2350] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:43:09 +0300] [2350] [ERROR] Retrying in 1 second.
+[2025-12-24 17:43:10 +0300] [2350] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:43:10 +0300] [2350] [ERROR] Retrying in 1 second.
+[2025-12-24 17:43:12 +0300] [2350] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:43:12 +0300] [2350] [ERROR] Retrying in 1 second.
+[2025-12-24 17:43:13 +0300] [2350] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:43:13 +0300] [2350] [ERROR] Retrying in 1 second.
+[2025-12-24 17:43:14 +0300] [2350] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:43:14 +0300] [2350] [ERROR] Retrying in 1 second.
+[2025-12-24 17:43:15 +0300] [2350] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:43:26 +0300] [2357] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:43:26 +0300] [2357] [ERROR] Retrying in 1 second.
+[2025-12-24 17:43:27 +0300] [2357] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:43:27 +0300] [2357] [ERROR] Retrying in 1 second.
+[2025-12-24 17:43:28 +0300] [2357] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:43:28 +0300] [2357] [ERROR] Retrying in 1 second.
+[2025-12-24 17:43:29 +0300] [2357] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:43:29 +0300] [2357] [ERROR] Retrying in 1 second.
+[2025-12-24 17:43:30 +0300] [2357] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:43:30 +0300] [2357] [ERROR] Retrying in 1 second.
+[2025-12-24 17:43:31 +0300] [2357] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:43:40 +0300] [2361] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:43:40 +0300] [2361] [ERROR] Retrying in 1 second.
+[2025-12-24 17:43:41 +0300] [2361] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:43:41 +0300] [2361] [ERROR] Retrying in 1 second.
+[2025-12-24 17:43:42 +0300] [2361] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:43:42 +0300] [2361] [ERROR] Retrying in 1 second.
+[2025-12-24 17:43:43 +0300] [2361] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:43:43 +0300] [2361] [ERROR] Retrying in 1 second.
+[2025-12-24 17:43:44 +0300] [2361] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:43:44 +0300] [2361] [ERROR] Retrying in 1 second.
+[2025-12-24 17:43:45 +0300] [2361] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:43:56 +0300] [2366] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:43:56 +0300] [2366] [ERROR] Retrying in 1 second.
+[2025-12-24 17:43:57 +0300] [2366] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:43:57 +0300] [2366] [ERROR] Retrying in 1 second.
+[2025-12-24 17:43:58 +0300] [2366] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:43:58 +0300] [2366] [ERROR] Retrying in 1 second.
+[2025-12-24 17:43:59 +0300] [2366] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:43:59 +0300] [2366] [ERROR] Retrying in 1 second.
+[2025-12-24 17:44:00 +0300] [2366] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:44:00 +0300] [2366] [ERROR] Retrying in 1 second.
+[2025-12-24 17:44:01 +0300] [2366] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:44:10 +0300] [2368] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:44:10 +0300] [2368] [ERROR] Retrying in 1 second.
+[2025-12-24 17:44:11 +0300] [2368] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:44:11 +0300] [2368] [ERROR] Retrying in 1 second.
+[2025-12-24 17:44:12 +0300] [2368] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:44:12 +0300] [2368] [ERROR] Retrying in 1 second.
+[2025-12-24 17:44:13 +0300] [2368] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:44:13 +0300] [2368] [ERROR] Retrying in 1 second.
+[2025-12-24 17:44:14 +0300] [2368] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:44:14 +0300] [2368] [ERROR] Retrying in 1 second.
+[2025-12-24 17:44:15 +0300] [2368] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:44:26 +0300] [2375] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:44:26 +0300] [2375] [ERROR] Retrying in 1 second.
+[2025-12-24 17:44:27 +0300] [2375] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:44:27 +0300] [2375] [ERROR] Retrying in 1 second.
+[2025-12-24 17:44:28 +0300] [2375] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:44:28 +0300] [2375] [ERROR] Retrying in 1 second.
+[2025-12-24 17:44:29 +0300] [2375] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:44:29 +0300] [2375] [ERROR] Retrying in 1 second.
+[2025-12-24 17:44:30 +0300] [2375] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:44:30 +0300] [2375] [ERROR] Retrying in 1 second.
+[2025-12-24 17:44:31 +0300] [2375] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:44:40 +0300] [2379] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:44:40 +0300] [2379] [ERROR] Retrying in 1 second.
+[2025-12-24 17:44:41 +0300] [2379] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:44:41 +0300] [2379] [ERROR] Retrying in 1 second.
+[2025-12-24 17:44:42 +0300] [2379] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:44:42 +0300] [2379] [ERROR] Retrying in 1 second.
+[2025-12-24 17:44:43 +0300] [2379] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:44:43 +0300] [2379] [ERROR] Retrying in 1 second.
+[2025-12-24 17:44:44 +0300] [2379] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:44:44 +0300] [2379] [ERROR] Retrying in 1 second.
+[2025-12-24 17:44:45 +0300] [2379] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:44:56 +0300] [2384] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:44:56 +0300] [2384] [ERROR] Retrying in 1 second.
+[2025-12-24 17:44:57 +0300] [2384] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:44:57 +0300] [2384] [ERROR] Retrying in 1 second.
+[2025-12-24 17:44:58 +0300] [2384] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:44:58 +0300] [2384] [ERROR] Retrying in 1 second.
+[2025-12-24 17:45:00 +0300] [2384] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:45:00 +0300] [2384] [ERROR] Retrying in 1 second.
+[2025-12-24 17:45:01 +0300] [2384] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:45:01 +0300] [2384] [ERROR] Retrying in 1 second.
+[2025-12-24 17:45:02 +0300] [2384] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:45:10 +0300] [2391] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:45:10 +0300] [2391] [ERROR] Retrying in 1 second.
+[2025-12-24 17:45:11 +0300] [2391] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:45:11 +0300] [2391] [ERROR] Retrying in 1 second.
+[2025-12-24 17:45:12 +0300] [2391] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:45:12 +0300] [2391] [ERROR] Retrying in 1 second.
+[2025-12-24 17:45:13 +0300] [2391] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:45:13 +0300] [2391] [ERROR] Retrying in 1 second.
+[2025-12-24 17:45:14 +0300] [2391] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:45:14 +0300] [2391] [ERROR] Retrying in 1 second.
+[2025-12-24 17:45:15 +0300] [2391] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:45:26 +0300] [2396] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:45:26 +0300] [2396] [ERROR] Retrying in 1 second.
+[2025-12-24 17:45:27 +0300] [2396] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:45:27 +0300] [2396] [ERROR] Retrying in 1 second.
+[2025-12-24 17:45:28 +0300] [2396] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:45:28 +0300] [2396] [ERROR] Retrying in 1 second.
+[2025-12-24 17:45:29 +0300] [2396] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:45:29 +0300] [2396] [ERROR] Retrying in 1 second.
+[2025-12-24 17:45:30 +0300] [2396] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:45:30 +0300] [2396] [ERROR] Retrying in 1 second.
+[2025-12-24 17:45:31 +0300] [2396] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:45:40 +0300] [2401] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:45:40 +0300] [2401] [ERROR] Retrying in 1 second.
+[2025-12-24 17:45:41 +0300] [2401] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:45:41 +0300] [2401] [ERROR] Retrying in 1 second.
+[2025-12-24 17:45:42 +0300] [2401] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:45:42 +0300] [2401] [ERROR] Retrying in 1 second.
+[2025-12-24 17:45:43 +0300] [2401] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:45:43 +0300] [2401] [ERROR] Retrying in 1 second.
+[2025-12-24 17:45:44 +0300] [2401] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:45:44 +0300] [2401] [ERROR] Retrying in 1 second.
+[2025-12-24 17:45:45 +0300] [2401] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:45:56 +0300] [2405] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:45:56 +0300] [2405] [ERROR] Retrying in 1 second.
+[2025-12-24 17:45:57 +0300] [2405] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:45:57 +0300] [2405] [ERROR] Retrying in 1 second.
+[2025-12-24 17:45:58 +0300] [2405] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:45:58 +0300] [2405] [ERROR] Retrying in 1 second.
+[2025-12-24 17:45:59 +0300] [2405] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:45:59 +0300] [2405] [ERROR] Retrying in 1 second.
+[2025-12-24 17:46:01 +0300] [2405] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:46:01 +0300] [2405] [ERROR] Retrying in 1 second.
+[2025-12-24 17:46:02 +0300] [2405] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:46:10 +0300] [2407] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:46:10 +0300] [2407] [ERROR] Retrying in 1 second.
+[2025-12-24 17:46:11 +0300] [2407] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:46:11 +0300] [2407] [ERROR] Retrying in 1 second.
+[2025-12-24 17:46:12 +0300] [2407] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:46:12 +0300] [2407] [ERROR] Retrying in 1 second.
+[2025-12-24 17:46:13 +0300] [2407] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:46:13 +0300] [2407] [ERROR] Retrying in 1 second.
+[2025-12-24 17:46:14 +0300] [2407] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:46:14 +0300] [2407] [ERROR] Retrying in 1 second.
+[2025-12-24 17:46:15 +0300] [2407] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:46:26 +0300] [2414] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:46:26 +0300] [2414] [ERROR] Retrying in 1 second.
+[2025-12-24 17:46:27 +0300] [2414] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:46:27 +0300] [2414] [ERROR] Retrying in 1 second.
+[2025-12-24 17:46:28 +0300] [2414] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:46:28 +0300] [2414] [ERROR] Retrying in 1 second.
+[2025-12-24 17:46:29 +0300] [2414] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:46:29 +0300] [2414] [ERROR] Retrying in 1 second.
+[2025-12-24 17:46:30 +0300] [2414] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:46:30 +0300] [2414] [ERROR] Retrying in 1 second.
+[2025-12-24 17:46:31 +0300] [2414] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:46:33 +0300] [2420] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:46:33 +0300] [2420] [ERROR] Retrying in 1 second.
+[2025-12-24 17:46:34 +0300] [2420] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:46:34 +0300] [2420] [ERROR] Retrying in 1 second.
+[2025-12-24 17:46:33 +0300] [2420] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:46:33 +0300] [2420] [ERROR] Retrying in 1 second.
+[2025-12-24 17:46:34 +0300] [2420] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:46:34 +0300] [2420] [ERROR] Retrying in 1 second.
+[2025-12-24 17:46:35 +0300] [2420] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:46:35 +0300] [2420] [ERROR] Retrying in 1 second.
+[2025-12-24 17:46:36 +0300] [2420] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:46:47 +0300] [2431] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:46:47 +0300] [2431] [ERROR] Retrying in 1 second.
+[2025-12-24 17:46:48 +0300] [2431] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:46:48 +0300] [2431] [ERROR] Retrying in 1 second.
+[2025-12-24 17:46:49 +0300] [2431] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:46:49 +0300] [2431] [ERROR] Retrying in 1 second.
+[2025-12-24 17:46:50 +0300] [2431] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:46:50 +0300] [2431] [ERROR] Retrying in 1 second.
+[2025-12-24 17:46:51 +0300] [2431] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:46:51 +0300] [2431] [ERROR] Retrying in 1 second.
+[2025-12-24 17:46:52 +0300] [2431] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:47:04 +0300] [2435] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:47:04 +0300] [2435] [ERROR] Retrying in 1 second.
+[2025-12-24 17:47:05 +0300] [2435] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:47:05 +0300] [2435] [ERROR] Retrying in 1 second.
+[2025-12-24 17:47:03 +0300] [2435] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:47:03 +0300] [2435] [ERROR] Retrying in 1 second.
+[2025-12-24 17:47:04 +0300] [2435] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:47:04 +0300] [2435] [ERROR] Retrying in 1 second.
+[2025-12-24 17:47:05 +0300] [2435] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:47:05 +0300] [2435] [ERROR] Retrying in 1 second.
+[2025-12-24 17:47:06 +0300] [2435] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:47:17 +0300] [2442] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:47:17 +0300] [2442] [ERROR] Retrying in 1 second.
+[2025-12-24 17:47:18 +0300] [2442] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:47:18 +0300] [2442] [ERROR] Retrying in 1 second.
+[2025-12-24 17:47:19 +0300] [2442] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:47:19 +0300] [2442] [ERROR] Retrying in 1 second.
+[2025-12-24 17:47:21 +0300] [2442] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:47:21 +0300] [2442] [ERROR] Retrying in 1 second.
+[2025-12-24 17:47:22 +0300] [2442] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:47:22 +0300] [2442] [ERROR] Retrying in 1 second.
+[2025-12-24 17:47:23 +0300] [2442] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:47:34 +0300] [2448] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:47:34 +0300] [2448] [ERROR] Retrying in 1 second.
+[2025-12-24 17:47:35 +0300] [2448] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:47:35 +0300] [2448] [ERROR] Retrying in 1 second.
+[2025-12-24 17:47:33 +0300] [2448] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:47:33 +0300] [2448] [ERROR] Retrying in 1 second.
+[2025-12-24 17:47:34 +0300] [2448] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:47:34 +0300] [2448] [ERROR] Retrying in 1 second.
+[2025-12-24 17:47:35 +0300] [2448] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:47:35 +0300] [2448] [ERROR] Retrying in 1 second.
+[2025-12-24 17:47:36 +0300] [2448] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:47:47 +0300] [2455] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:47:47 +0300] [2455] [ERROR] Retrying in 1 second.
+[2025-12-24 17:47:48 +0300] [2455] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:47:48 +0300] [2455] [ERROR] Retrying in 1 second.
+[2025-12-24 17:47:49 +0300] [2455] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:47:49 +0300] [2455] [ERROR] Retrying in 1 second.
+[2025-12-24 17:47:50 +0300] [2455] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:47:50 +0300] [2455] [ERROR] Retrying in 1 second.
+[2025-12-24 17:47:51 +0300] [2455] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:47:51 +0300] [2455] [ERROR] Retrying in 1 second.
+[2025-12-24 17:47:52 +0300] [2455] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:48:03 +0300] [2459] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:48:03 +0300] [2459] [ERROR] Retrying in 1 second.
+[2025-12-24 17:48:04 +0300] [2459] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:48:04 +0300] [2459] [ERROR] Retrying in 1 second.
+[2025-12-24 17:48:03 +0300] [2459] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:48:03 +0300] [2459] [ERROR] Retrying in 1 second.
+[2025-12-24 17:48:04 +0300] [2459] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:48:04 +0300] [2459] [ERROR] Retrying in 1 second.
+[2025-12-24 17:48:05 +0300] [2459] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:48:05 +0300] [2459] [ERROR] Retrying in 1 second.
+[2025-12-24 17:48:06 +0300] [2459] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:48:17 +0300] [2466] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:48:17 +0300] [2466] [ERROR] Retrying in 1 second.
+[2025-12-24 17:48:18 +0300] [2466] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:48:18 +0300] [2466] [ERROR] Retrying in 1 second.
+[2025-12-24 17:48:19 +0300] [2466] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:48:19 +0300] [2466] [ERROR] Retrying in 1 second.
+[2025-12-24 17:48:20 +0300] [2466] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:48:20 +0300] [2466] [ERROR] Retrying in 1 second.
+[2025-12-24 17:48:21 +0300] [2466] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:48:21 +0300] [2466] [ERROR] Retrying in 1 second.
+[2025-12-24 17:48:22 +0300] [2466] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:48:33 +0300] [2470] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:48:33 +0300] [2470] [ERROR] Retrying in 1 second.
+[2025-12-24 17:48:34 +0300] [2470] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:48:34 +0300] [2470] [ERROR] Retrying in 1 second.
+[2025-12-24 17:48:33 +0300] [2470] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:48:33 +0300] [2470] [ERROR] Retrying in 1 second.
+[2025-12-24 17:48:34 +0300] [2470] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:48:34 +0300] [2470] [ERROR] Retrying in 1 second.
+[2025-12-24 17:48:35 +0300] [2470] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:48:35 +0300] [2470] [ERROR] Retrying in 1 second.
+[2025-12-24 17:48:36 +0300] [2470] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 17:48:47 +0300] [2477] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:48:47 +0300] [2477] [ERROR] Retrying in 1 second.
+[2025-12-24 17:48:48 +0300] [2477] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:48:48 +0300] [2477] [ERROR] Retrying in 1 second.
+[2025-12-24 17:48:49 +0300] [2477] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:48:49 +0300] [2477] [ERROR] Retrying in 1 second.
+[2025-12-24 17:48:50 +0300] [2477] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:48:50 +0300] [2477] [ERROR] Retrying in 1 second.
+[2025-12-24 17:48:51 +0300] [2477] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2025-12-24 17:48:51 +0300] [2477] [ERROR] Retrying in 1 second.
+[2025-12-24 17:48:52 +0300] [2477] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2025-12-24 18:24:10 +0300] [2493] [ERROR] Worker (pid:2495) was sent SIGTERM!
+[2026-01-01 20:06:51 +0300] [178] [ERROR] Worker (pid:307) was sent SIGTERM!
+[2026-01-02 19:56:24 +0300] [193] [ERROR] Worker (pid:333) was sent SIGTERM!
+[2026-01-06 11:12:45 +0300] [181] [ERROR] Worker (pid:310) was sent SIGTERM!
+[2026-01-06 11:13:22,126] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 455, in index
+    return self.render(self._template)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 308, in render
+    return render_template(template, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/var/www/order_aggregator/app/templates/admin/index.html", line 1, in top-level template code
+    {% extends "admin/master.html" %}
+  File "/var/www/order_aggregator/app/templates/admin/master.html", line 29, in top-level template code
+    {% block page_body %}
+  File "/var/www/order_aggregator/app/templates/admin/master.html", line 79, in block 'page_body'
+    {% block body %}
+  File "/var/www/order_aggregator/app/templates/admin/index.html", line 22, in block 'body'
+    <a href="{{ url_for('order_model.index_view') }}" class="list-group-item list-group-item-action">
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1697, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1686, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/map.py", line 950, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'order_model.index_view'. Did you mean 'admin.index' instead?
+[2026-01-06 11:16:57,584] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 455, in index
+    return self.render(self._template)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 308, in render
+    return render_template(template, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/var/www/order_aggregator/app/templates/admin/index.html", line 1, in top-level template code
+    {% extends "admin/master.html" %}
+  File "/var/www/order_aggregator/app/templates/admin/master.html", line 29, in top-level template code
+    {% block page_body %}
+  File "/var/www/order_aggregator/app/templates/admin/master.html", line 79, in block 'page_body'
+    {% block body %}
+  File "/var/www/order_aggregator/app/templates/admin/index.html", line 22, in block 'body'
+    <a href="{{ url_for('order_model.index_view') }}" class="list-group-item list-group-item-action">
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1697, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1686, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/map.py", line 950, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'order_model.index_view'. Did you mean 'admin.index' instead?
+[2026-01-06 11:16:58,893] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 455, in index
+    return self.render(self._template)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 308, in render
+    return render_template(template, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/var/www/order_aggregator/app/templates/admin/index.html", line 1, in top-level template code
+    {% extends "admin/master.html" %}
+  File "/var/www/order_aggregator/app/templates/admin/master.html", line 29, in top-level template code
+    {% block page_body %}
+  File "/var/www/order_aggregator/app/templates/admin/master.html", line 79, in block 'page_body'
+    {% block body %}
+  File "/var/www/order_aggregator/app/templates/admin/index.html", line 22, in block 'body'
+    <a href="{{ url_for('order_model.index_view') }}" class="list-group-item list-group-item-action">
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1697, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1686, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/map.py", line 950, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'order_model.index_view'. Did you mean 'admin.index' instead?
+[2026-01-06 11:20:23,995] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 455, in index
+    return self.render(self._template)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 308, in render
+    return render_template(template, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/var/www/order_aggregator/app/templates/admin/index.html", line 1, in top-level template code
+    {% extends "admin/master.html" %}
+  File "/var/www/order_aggregator/app/templates/admin/master.html", line 29, in top-level template code
+    {% block page_body %}
+  File "/var/www/order_aggregator/app/templates/admin/master.html", line 38, in block 'page_body'
+    {% if current_user.is_authenticated %}
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 485, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+[2026-01-06 11:20:25,428] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 455, in index
+    return self.render(self._template)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 308, in render
+    return render_template(template, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/var/www/order_aggregator/app/templates/admin/index.html", line 1, in top-level template code
+    {% extends "admin/master.html" %}
+  File "/var/www/order_aggregator/app/templates/admin/master.html", line 29, in top-level template code
+    {% block page_body %}
+  File "/var/www/order_aggregator/app/templates/admin/master.html", line 38, in block 'page_body'
+    {% if current_user.is_authenticated %}
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 485, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+[2026-01-06 11:23:57,070] ERROR in app: Exception on /admin/ [HEAD]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 455, in index
+    return self.render(self._template)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 308, in render
+    return render_template(template, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/var/www/order_aggregator/app/templates/admin/index.html", line 1, in top-level template code
+    {% extends "admin/master.html" %}
+  File "/var/www/order_aggregator/app/templates/admin/master.html", line 29, in top-level template code
+    {% block page_body %}
+  File "/var/www/order_aggregator/app/templates/admin/master.html", line 38, in block 'page_body'
+    {% if current_user.is_authenticated %}
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 485, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+[2026-01-06 11:24:21,729] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 455, in index
+    return self.render(self._template)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 308, in render
+    return render_template(template, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/var/www/order_aggregator/app/templates/admin/index.html", line 1, in top-level template code
+    {% extends "admin/master.html" %}
+  File "/var/www/order_aggregator/app/templates/admin/master.html", line 29, in top-level template code
+    {% block page_body %}
+  File "/var/www/order_aggregator/app/templates/admin/master.html", line 38, in block 'page_body'
+    {% if current_user.is_authenticated %}
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 485, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'current_user' is undefined
+[2026-01-06 11:28:46,672] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 455, in index
+    return self.render(self._template)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 308, in render
+    return render_template(template, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 128, in _render
+    app.update_template_context(context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 737, in update_template_context
+    context.update(func())
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 407, in _user_context_processor
+    return dict(current_user=_get_user())
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 372, in _get_user
+    current_app.login_manager._load_user()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/login_manager.py", line 347, in _load_user
+    raise Exception(
+Exception: Missing user_loader or request_loader. Refer to http://flask-login.readthedocs.io/#how-it-works for more info.
+[2026-01-06 11:29:04,009] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 455, in index
+    return self.render(self._template)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 308, in render
+    return render_template(template, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 128, in _render
+    app.update_template_context(context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 737, in update_template_context
+    context.update(func())
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 407, in _user_context_processor
+    return dict(current_user=_get_user())
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 372, in _get_user
+    current_app.login_manager._load_user()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/login_manager.py", line 347, in _load_user
+    raise Exception(
+Exception: Missing user_loader or request_loader. Refer to http://flask-login.readthedocs.io/#how-it-works for more info.
+[2026-01-06 11:29:05,049] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 455, in index
+    return self.render(self._template)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 308, in render
+    return render_template(template, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 128, in _render
+    app.update_template_context(context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 737, in update_template_context
+    context.update(func())
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 407, in _user_context_processor
+    return dict(current_user=_get_user())
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 372, in _get_user
+    current_app.login_manager._load_user()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/login_manager.py", line 347, in _load_user
+    raise Exception(
+Exception: Missing user_loader or request_loader. Refer to http://flask-login.readthedocs.io/#how-it-works for more info.
+[2026-01-06 11:31:37,319] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 455, in index
+    return self.render(self._template)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 308, in render
+    return render_template(template, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 128, in _render
+    app.update_template_context(context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 737, in update_template_context
+    context.update(func())
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 407, in _user_context_processor
+    return dict(current_user=_get_user())
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 372, in _get_user
+    current_app.login_manager._load_user()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/login_manager.py", line 347, in _load_user
+    raise Exception(
+Exception: Missing user_loader or request_loader. Refer to http://flask-login.readthedocs.io/#how-it-works for more info.
+[2026-01-06 11:31:49,071] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 455, in index
+    return self.render(self._template)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 308, in render
+    return render_template(template, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 128, in _render
+    app.update_template_context(context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 737, in update_template_context
+    context.update(func())
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 407, in _user_context_processor
+    return dict(current_user=_get_user())
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 372, in _get_user
+    current_app.login_manager._load_user()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/login_manager.py", line 347, in _load_user
+    raise Exception(
+Exception: Missing user_loader or request_loader. Refer to http://flask-login.readthedocs.io/#how-it-works for more info.
+[2026-01-06 11:35:57 +0300] [1361] [ERROR] Worker (pid:1363) was sent SIGTERM!
+[2026-01-06 11:36:32,285] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 455, in index
+    return self.render(self._template)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 308, in render
+    return render_template(template, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 128, in _render
+    app.update_template_context(context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 737, in update_template_context
+    context.update(func())
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 407, in _user_context_processor
+    return dict(current_user=_get_user())
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 372, in _get_user
+    current_app.login_manager._load_user()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/login_manager.py", line 347, in _load_user
+    raise Exception(
+Exception: Missing user_loader or request_loader. Refer to http://flask-login.readthedocs.io/#how-it-works for more info.
+[2026-01-06 11:36:33,344] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 455, in index
+    return self.render(self._template)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 308, in render
+    return render_template(template, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 128, in _render
+    app.update_template_context(context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 737, in update_template_context
+    context.update(func())
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 407, in _user_context_processor
+    return dict(current_user=_get_user())
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 372, in _get_user
+    current_app.login_manager._load_user()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/login_manager.py", line 347, in _load_user
+    raise Exception(
+Exception: Missing user_loader or request_loader. Refer to http://flask-login.readthedocs.io/#how-it-works for more info.
+[2026-01-06 11:36:53,499] ERROR in app: Exception on /admin/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 455, in index
+    return self.render(self._template)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 308, in render
+    return render_template(template, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 128, in _render
+    app.update_template_context(context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 737, in update_template_context
+    context.update(func())
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 407, in _user_context_processor
+    return dict(current_user=_get_user())
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/utils.py", line 372, in _get_user
+    current_app.login_manager._load_user()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_login/login_manager.py", line 347, in _load_user
+    raise Exception(
+Exception: Missing user_loader or request_loader. Refer to http://flask-login.readthedocs.io/#how-it-works for more info.
+[2026-01-06 11:38:40 +0300] [1508] [ERROR] Worker (pid:1510) was sent SIGTERM!
+[2026-01-06 11:38:41 +0300] [1542] [INFO] Starting gunicorn 21.2.0
+[2026-01-06 11:38:41 +0300] [1542] [INFO] Listening at: http://0.0.0.0:8000 (1542)
+[2026-01-06 11:38:41 +0300] [1542] [INFO] Using worker: sync
+[2026-01-06 11:38:41 +0300] [1544] [INFO] Booting worker with pid: 1544
+[2026-01-06 11:38:41 +0300] [1545] [INFO] Booting worker with pid: 1545
+[2026-01-06 11:38:51 +0300] [1555] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:38:51 +0300] [1555] [ERROR] Retrying in 1 second.
+[2026-01-06 11:38:52 +0300] [1555] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:38:52 +0300] [1555] [ERROR] Retrying in 1 second.
+[2026-01-06 11:38:53 +0300] [1555] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:38:53 +0300] [1555] [ERROR] Retrying in 1 second.
+[2026-01-06 11:38:52 +0300] [1555] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:38:52 +0300] [1555] [ERROR] Retrying in 1 second.
+[2026-01-06 11:38:53 +0300] [1555] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:38:53 +0300] [1555] [ERROR] Retrying in 1 second.
+[2026-01-06 11:38:54 +0300] [1555] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2026-01-06 11:39:05 +0300] [1561] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:39:05 +0300] [1561] [ERROR] Retrying in 1 second.
+[2026-01-06 11:39:06 +0300] [1561] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:39:06 +0300] [1561] [ERROR] Retrying in 1 second.
+[2026-01-06 11:39:07 +0300] [1561] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:39:07 +0300] [1561] [ERROR] Retrying in 1 second.
+[2026-01-06 11:39:08 +0300] [1561] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:39:08 +0300] [1561] [ERROR] Retrying in 1 second.
+[2026-01-06 11:39:09 +0300] [1561] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:39:09 +0300] [1561] [ERROR] Retrying in 1 second.
+[2026-01-06 11:39:10 +0300] [1561] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2026-01-06 11:39:21 +0300] [1564] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:39:21 +0300] [1564] [ERROR] Retrying in 1 second.
+[2026-01-06 11:39:22 +0300] [1564] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:39:22 +0300] [1564] [ERROR] Retrying in 1 second.
+[2026-01-06 11:39:23 +0300] [1564] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:39:23 +0300] [1564] [ERROR] Retrying in 1 second.
+[2026-01-06 11:39:22 +0300] [1564] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:39:22 +0300] [1564] [ERROR] Retrying in 1 second.
+[2026-01-06 11:39:23 +0300] [1564] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:39:23 +0300] [1564] [ERROR] Retrying in 1 second.
+[2026-01-06 11:39:24 +0300] [1564] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2026-01-06 11:39:35 +0300] [1570] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:39:35 +0300] [1570] [ERROR] Retrying in 1 second.
+[2026-01-06 11:39:36 +0300] [1570] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:39:36 +0300] [1570] [ERROR] Retrying in 1 second.
+[2026-01-06 11:39:37 +0300] [1570] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:39:37 +0300] [1570] [ERROR] Retrying in 1 second.
+[2026-01-06 11:39:38 +0300] [1570] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:39:38 +0300] [1570] [ERROR] Retrying in 1 second.
+[2026-01-06 11:39:39 +0300] [1570] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:39:39 +0300] [1570] [ERROR] Retrying in 1 second.
+[2026-01-06 11:39:40 +0300] [1570] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2026-01-06 11:39:51 +0300] [1575] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:39:51 +0300] [1575] [ERROR] Retrying in 1 second.
+[2026-01-06 11:39:52 +0300] [1575] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:39:52 +0300] [1575] [ERROR] Retrying in 1 second.
+[2026-01-06 11:39:51 +0300] [1575] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:39:51 +0300] [1575] [ERROR] Retrying in 1 second.
+[2026-01-06 11:39:52 +0300] [1575] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:39:52 +0300] [1575] [ERROR] Retrying in 1 second.
+[2026-01-06 11:39:53 +0300] [1575] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:39:53 +0300] [1575] [ERROR] Retrying in 1 second.
+[2026-01-06 11:39:54 +0300] [1575] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2026-01-06 11:40:05 +0300] [1581] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:40:05 +0300] [1581] [ERROR] Retrying in 1 second.
+[2026-01-06 11:40:06 +0300] [1581] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:40:06 +0300] [1581] [ERROR] Retrying in 1 second.
+[2026-01-06 11:40:07 +0300] [1581] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:40:07 +0300] [1581] [ERROR] Retrying in 1 second.
+[2026-01-06 11:40:08 +0300] [1581] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:40:08 +0300] [1581] [ERROR] Retrying in 1 second.
+[2026-01-06 11:40:09 +0300] [1581] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:40:09 +0300] [1581] [ERROR] Retrying in 1 second.
+[2026-01-06 11:40:10 +0300] [1581] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2026-01-06 11:40:21 +0300] [1584] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:40:21 +0300] [1584] [ERROR] Retrying in 1 second.
+[2026-01-06 11:40:22 +0300] [1584] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:40:22 +0300] [1584] [ERROR] Retrying in 1 second.
+[2026-01-06 11:40:21 +0300] [1584] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:40:21 +0300] [1584] [ERROR] Retrying in 1 second.
+[2026-01-06 11:40:22 +0300] [1584] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:40:22 +0300] [1584] [ERROR] Retrying in 1 second.
+[2026-01-06 11:40:23 +0300] [1584] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:40:23 +0300] [1584] [ERROR] Retrying in 1 second.
+[2026-01-06 11:40:24 +0300] [1584] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2026-01-06 11:40:35 +0300] [1590] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:40:35 +0300] [1590] [ERROR] Retrying in 1 second.
+[2026-01-06 11:40:36 +0300] [1590] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:40:36 +0300] [1590] [ERROR] Retrying in 1 second.
+[2026-01-06 11:40:37 +0300] [1590] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:40:37 +0300] [1590] [ERROR] Retrying in 1 second.
+[2026-01-06 11:40:38 +0300] [1590] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:40:38 +0300] [1590] [ERROR] Retrying in 1 second.
+[2026-01-06 11:40:39 +0300] [1590] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:40:39 +0300] [1590] [ERROR] Retrying in 1 second.
+[2026-01-06 11:40:41 +0300] [1590] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2026-01-06 11:40:52 +0300] [1593] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:40:52 +0300] [1593] [ERROR] Retrying in 1 second.
+[2026-01-06 11:40:53 +0300] [1593] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:40:53 +0300] [1593] [ERROR] Retrying in 1 second.
+[2026-01-06 11:40:51 +0300] [1593] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:40:51 +0300] [1593] [ERROR] Retrying in 1 second.
+[2026-01-06 11:40:52 +0300] [1593] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:40:52 +0300] [1593] [ERROR] Retrying in 1 second.
+[2026-01-06 11:40:53 +0300] [1593] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:40:53 +0300] [1593] [ERROR] Retrying in 1 second.
+[2026-01-06 11:40:54 +0300] [1593] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2026-01-06 11:41:05 +0300] [1601] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:41:05 +0300] [1601] [ERROR] Retrying in 1 second.
+[2026-01-06 11:41:06 +0300] [1601] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:41:06 +0300] [1601] [ERROR] Retrying in 1 second.
+[2026-01-06 11:41:07 +0300] [1601] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:41:07 +0300] [1601] [ERROR] Retrying in 1 second.
+[2026-01-06 11:41:08 +0300] [1601] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:41:08 +0300] [1601] [ERROR] Retrying in 1 second.
+[2026-01-06 11:41:09 +0300] [1601] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:41:09 +0300] [1601] [ERROR] Retrying in 1 second.
+[2026-01-06 11:41:10 +0300] [1601] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2026-01-06 11:41:21 +0300] [1604] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:41:21 +0300] [1604] [ERROR] Retrying in 1 second.
+[2026-01-06 11:41:22 +0300] [1604] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:41:22 +0300] [1604] [ERROR] Retrying in 1 second.
+[2026-01-06 11:41:21 +0300] [1604] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:41:21 +0300] [1604] [ERROR] Retrying in 1 second.
+[2026-01-06 11:41:22 +0300] [1604] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:41:22 +0300] [1604] [ERROR] Retrying in 1 second.
+[2026-01-06 11:41:23 +0300] [1604] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:41:23 +0300] [1604] [ERROR] Retrying in 1 second.
+[2026-01-06 11:41:24 +0300] [1604] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2026-01-06 11:41:35 +0300] [1610] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:41:35 +0300] [1610] [ERROR] Retrying in 1 second.
+[2026-01-06 11:41:36 +0300] [1610] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:41:36 +0300] [1610] [ERROR] Retrying in 1 second.
+[2026-01-06 11:41:37 +0300] [1610] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:41:37 +0300] [1610] [ERROR] Retrying in 1 second.
+[2026-01-06 11:41:38 +0300] [1610] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:41:38 +0300] [1610] [ERROR] Retrying in 1 second.
+[2026-01-06 11:41:39 +0300] [1610] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:41:39 +0300] [1610] [ERROR] Retrying in 1 second.
+[2026-01-06 11:41:40 +0300] [1610] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2026-01-06 11:41:52 +0300] [1615] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:41:52 +0300] [1615] [ERROR] Retrying in 1 second.
+[2026-01-06 11:41:50 +0300] [1615] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:41:50 +0300] [1615] [ERROR] Retrying in 1 second.
+[2026-01-06 11:41:51 +0300] [1615] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:41:51 +0300] [1615] [ERROR] Retrying in 1 second.
+[2026-01-06 11:41:52 +0300] [1615] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:41:52 +0300] [1615] [ERROR] Retrying in 1 second.
+[2026-01-06 11:41:53 +0300] [1615] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:41:53 +0300] [1615] [ERROR] Retrying in 1 second.
+[2026-01-06 11:41:54 +0300] [1615] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2026-01-06 11:42:05 +0300] [1624] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:42:05 +0300] [1624] [ERROR] Retrying in 1 second.
+[2026-01-06 11:42:06 +0300] [1624] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:42:06 +0300] [1624] [ERROR] Retrying in 1 second.
+[2026-01-06 11:42:08 +0300] [1624] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:42:08 +0300] [1624] [ERROR] Retrying in 1 second.
+[2026-01-06 11:42:09 +0300] [1624] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:42:09 +0300] [1624] [ERROR] Retrying in 1 second.
+[2026-01-06 11:42:10 +0300] [1624] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:42:10 +0300] [1624] [ERROR] Retrying in 1 second.
+[2026-01-06 11:42:11 +0300] [1624] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2026-01-06 11:42:20 +0300] [1631] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:42:20 +0300] [1631] [ERROR] Retrying in 1 second.
+[2026-01-06 11:42:21 +0300] [1631] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:42:21 +0300] [1631] [ERROR] Retrying in 1 second.
+[2026-01-06 11:42:22 +0300] [1631] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:42:22 +0300] [1631] [ERROR] Retrying in 1 second.
+[2026-01-06 11:42:23 +0300] [1631] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:42:23 +0300] [1631] [ERROR] Retrying in 1 second.
+[2026-01-06 11:42:24 +0300] [1631] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:42:24 +0300] [1631] [ERROR] Retrying in 1 second.
+[2026-01-06 11:42:25 +0300] [1631] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2026-01-06 11:42:36 +0300] [1637] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:42:36 +0300] [1637] [ERROR] Retrying in 1 second.
+[2026-01-06 11:42:37 +0300] [1637] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:42:37 +0300] [1637] [ERROR] Retrying in 1 second.
+[2026-01-06 11:42:38 +0300] [1637] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:42:38 +0300] [1637] [ERROR] Retrying in 1 second.
+[2026-01-06 11:42:39 +0300] [1637] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:42:39 +0300] [1637] [ERROR] Retrying in 1 second.
+[2026-01-06 11:42:40 +0300] [1637] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:42:40 +0300] [1637] [ERROR] Retrying in 1 second.
+[2026-01-06 11:42:41 +0300] [1637] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2026-01-06 11:42:50 +0300] [1640] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:42:50 +0300] [1640] [ERROR] Retrying in 1 second.
+[2026-01-06 11:42:51 +0300] [1640] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:42:51 +0300] [1640] [ERROR] Retrying in 1 second.
+[2026-01-06 11:42:52 +0300] [1640] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:42:52 +0300] [1640] [ERROR] Retrying in 1 second.
+[2026-01-06 11:42:53 +0300] [1640] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:42:53 +0300] [1640] [ERROR] Retrying in 1 second.
+[2026-01-06 11:42:54 +0300] [1640] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:42:54 +0300] [1640] [ERROR] Retrying in 1 second.
+[2026-01-06 11:42:55 +0300] [1640] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2026-01-06 11:43:07 +0300] [1646] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:43:07 +0300] [1646] [ERROR] Retrying in 1 second.
+[2026-01-06 11:43:08 +0300] [1646] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:43:08 +0300] [1646] [ERROR] Retrying in 1 second.
+[2026-01-06 11:43:09 +0300] [1646] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:43:09 +0300] [1646] [ERROR] Retrying in 1 second.
+[2026-01-06 11:43:10 +0300] [1646] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:43:10 +0300] [1646] [ERROR] Retrying in 1 second.
+[2026-01-06 11:43:11 +0300] [1646] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:43:11 +0300] [1646] [ERROR] Retrying in 1 second.
+[2026-01-06 11:43:12 +0300] [1646] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2026-01-06 11:43:21 +0300] [1650] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:43:21 +0300] [1650] [ERROR] Retrying in 1 second.
+[2026-01-06 11:43:22 +0300] [1650] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:43:22 +0300] [1650] [ERROR] Retrying in 1 second.
+[2026-01-06 11:43:23 +0300] [1650] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:43:23 +0300] [1650] [ERROR] Retrying in 1 second.
+[2026-01-06 11:43:24 +0300] [1650] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:43:24 +0300] [1650] [ERROR] Retrying in 1 second.
+[2026-01-06 11:43:25 +0300] [1650] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:43:25 +0300] [1650] [ERROR] Retrying in 1 second.
+[2026-01-06 11:43:26 +0300] [1650] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2026-01-06 11:43:38 +0300] [1656] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:43:38 +0300] [1656] [ERROR] Retrying in 1 second.
+[2026-01-06 11:43:39 +0300] [1656] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:43:39 +0300] [1656] [ERROR] Retrying in 1 second.
+[2026-01-06 11:43:40 +0300] [1656] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:43:40 +0300] [1656] [ERROR] Retrying in 1 second.
+[2026-01-06 11:43:41 +0300] [1656] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:43:41 +0300] [1656] [ERROR] Retrying in 1 second.
+[2026-01-06 11:43:42 +0300] [1656] [ERROR] Connection in use: ('127.0.0.1', 8000)
+[2026-01-06 11:43:42 +0300] [1656] [ERROR] Retrying in 1 second.
+[2026-01-06 11:43:43 +0300] [1656] [ERROR] Can't connect to ('127.0.0.1', 8000)
+[2026-01-06 11:43:50 +0300] [1545] [INFO] Worker exiting (pid: 1545)
+[2026-01-06 11:43:50 +0300] [1542] [INFO] Handling signal: term
+[2026-01-06 11:43:50 +0300] [1544] [INFO] Worker exiting (pid: 1544)
+[2026-01-06 11:43:50 +0300] [1542] [ERROR] Worker (pid:1545) was sent SIGTERM!
+[2026-01-06 11:43:51 +0300] [1542] [INFO] Shutting down: Master
+[2026-01-06 11:43:52 +0300] [1668] [INFO] Starting gunicorn 21.2.0
+[2026-01-06 11:43:52 +0300] [1668] [ERROR] Connection in use: ('0.0.0.0', 8000)
+[2026-01-06 11:43:52 +0300] [1668] [ERROR] Retrying in 1 second.
+[2026-01-06 11:43:53 +0300] [1668] [ERROR] Connection in use: ('0.0.0.0', 8000)
+[2026-01-06 11:43:53 +0300] [1668] [ERROR] Retrying in 1 second.
+[2026-01-06 11:43:54 +0300] [1668] [ERROR] Connection in use: ('0.0.0.0', 8000)
+[2026-01-06 11:43:54 +0300] [1668] [ERROR] Retrying in 1 second.
+[2026-01-06 11:43:55 +0300] [1668] [ERROR] Connection in use: ('0.0.0.0', 8000)
+[2026-01-06 11:43:55 +0300] [1668] [ERROR] Retrying in 1 second.
+[2026-01-06 11:43:57 +0300] [1668] [ERROR] Connection in use: ('0.0.0.0', 8000)
+[2026-01-06 11:43:57 +0300] [1668] [ERROR] Retrying in 1 second.
+[2026-01-06 11:43:58 +0300] [1668] [ERROR] Can't connect to ('0.0.0.0', 8000)
+[2026-01-06 19:03:19 +0300] [1394] [ERROR] Worker (pid:1400) was sent SIGTERM!
+[2026-01-06 19:15:43 +0300] [1539] [ERROR] Worker (pid:1542) was sent SIGTERM!
+[2026-01-07 10:47:23 +0300] [936] [ERROR] Worker (pid:938) was sent SIGTERM!
+[2026-01-07 11:09:22 +0300] [1796] [ERROR] Worker (pid:1798) was sent SIGTERM!

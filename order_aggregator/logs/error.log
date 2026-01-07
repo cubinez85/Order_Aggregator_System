@@ -1,0 +1,2579 @@
+[2025-12-20 18:29:18,318] ERROR in app: Exception on /admin/admin_files/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/app/admin/views.py", line 166, in index
+    return render_template('admin/files.html',
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/var/www/order_aggregator/app/templates/admin/files.html", line 1, in top-level template code
+    {% extends 'admin/master.html' %}
+  File "/var/www/order_aggregator/app/templates/admin/master.html", line 80, in top-level template code
+    <a class="navbar-brand" href="{{ url_for('dashboard.index') }}">
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1697, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1686, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/map.py", line 950, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'dashboard.index'. Did you mean 'admin.index' instead?
+[2025-12-20 18:29:28,909] ERROR in app: Exception on /admin/admin_logs/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/model/base.py", line 2029, in index_view
+    return self.render(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 308, in render
+    return render_template(template, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/templates/bootstrap3/admin/model/list.html", line 6, in top-level template code
+    {% import 'admin/model/row_actions.html' as row_actions with context %}
+  File "/var/www/order_aggregator/app/templates/admin/master.html", line 71, in top-level template code
+    {% block head %}{% endblock %}
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/templates/bootstrap3/admin/model/list.html", line 10, in block 'head'
+    {{ lib.form_css() }}
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/runtime.py", line 777, in _invoke
+    rv = self._func(*arguments)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/templates/bootstrap3/admin/lib.html", line 209, in template
+    <link href="{{ admin_static.url(filename='vendor/select2/select2.css', v='3.5.2') }}" rel="stylesheet">
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/runtime.py", line 777, in _invoke
+    rv = self._func(*arguments)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/templates/bootstrap3/admin/static.html", line 2, in template
+    {{ get_url('{admin_endpoint}.static'.format(admin_endpoint=admin_view.admin.endpoint), *varargs, **kwargs) }}
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 393, in get_url
+    return url_for(endpoint, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/helpers.py", line 225, in url_for
+    return current_app.url_for(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1697, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1686, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/map.py", line 950, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'admin.static' with values ['filename', 'v']. Did you mean 'static' instead?
+[2025-12-20 18:30:30,078] ERROR in app: Exception on /admin/admin_files/ [GET]
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 69, in inner
+    return self._run_view(f, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 369, in _run_view
+    return fn(self, *args, **kwargs)
+  File "/var/www/order_aggregator/app/admin/views.py", line 166, in index
+    return render_template('admin/files.html',
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/templating.py", line 132, in _render
+    rv = template.render(context)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 1301, in render
+    self.environment.handle_exception()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/jinja2/environment.py", line 936, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/var/www/order_aggregator/app/templates/admin/files.html", line 1, in top-level template code
+    {% extends 'admin/master.html' %}
+  File "/var/www/order_aggregator/app/templates/admin/master.html", line 80, in top-level template code
+    <a class="navbar-brand" href="{{ url_for('dashboard.index') }}">
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1697, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1686, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/map.py", line 950, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'dashboard.index'. Did you mean 'admin.index' instead?
+[2025-12-20 18:35:03 +0300] [5905] [ERROR] Worker (pid:5908) was sent SIGTERM!
+[2025-12-20 18:35:03 +0300] [5905] [ERROR] Worker (pid:5907) was sent SIGTERM!
+[2025-12-20 18:35:04 +0300] [6608] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/app/__init__.py", line 68, in create_app
+    admin = Admin(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 365, in register
+    deferred(state)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 431, in <lambda>
+    lambda s: s.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 110, in add_url_rule
+    self.app.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1052, in add_url_rule
+    rule = self.url_rule_class(rule, methods=methods, **options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/rules.py", line 457, in __init__
+    raise ValueError(f"URL rule '{string}' must start with a slash.")
+ValueError: URL rule 'None/admin/' must start with a slash.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/var/www/order_aggregator/wsgi.py", line 18, in <module>
+    application = create_app()
+  File "/var/www/order_aggregator/wsgi.py", line 15, in create_app
+    return app_factory()
+  File "/var/www/order_aggregator/app/__init__.py", line 91, in create_app
+    admin = Admin(app, name='Order Aggregator', template_mode='bootstrap3')
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 310, in register
+    raise ValueError(
+ValueError: The name 'admin' is already registered for a different blueprint. Use 'name=' to provide a unique name.
+[2025-12-20 18:35:04 +0300] [6609] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/app/__init__.py", line 68, in create_app
+    admin = Admin(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 365, in register
+    deferred(state)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 431, in <lambda>
+    lambda s: s.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 110, in add_url_rule
+    self.app.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1052, in add_url_rule
+    rule = self.url_rule_class(rule, methods=methods, **options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/rules.py", line 457, in __init__
+    raise ValueError(f"URL rule '{string}' must start with a slash.")
+ValueError: URL rule 'None/admin/' must start with a slash.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/var/www/order_aggregator/wsgi.py", line 18, in <module>
+    application = create_app()
+  File "/var/www/order_aggregator/wsgi.py", line 15, in create_app
+    return app_factory()
+  File "/var/www/order_aggregator/app/__init__.py", line 91, in create_app
+    admin = Admin(app, name='Order Aggregator', template_mode='bootstrap3')
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 310, in register
+    raise ValueError(
+ValueError: The name 'admin' is already registered for a different blueprint. Use 'name=' to provide a unique name.
+[2025-12-20 18:35:04 +0300] [6606] [ERROR] Worker (pid:6608) exited with code 3
+[2025-12-20 18:35:04 +0300] [6606] [ERROR] Worker (pid:6609) exited with code 3
+[2025-12-20 18:35:15 +0300] [6627] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/app/__init__.py", line 68, in create_app
+    admin = Admin(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 365, in register
+    deferred(state)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 431, in <lambda>
+    lambda s: s.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 110, in add_url_rule
+    self.app.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1052, in add_url_rule
+    rule = self.url_rule_class(rule, methods=methods, **options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/rules.py", line 457, in __init__
+    raise ValueError(f"URL rule '{string}' must start with a slash.")
+ValueError: URL rule 'None/admin/' must start with a slash.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/var/www/order_aggregator/wsgi.py", line 18, in <module>
+    application = create_app()
+  File "/var/www/order_aggregator/wsgi.py", line 15, in create_app
+    return app_factory()
+  File "/var/www/order_aggregator/app/__init__.py", line 91, in create_app
+    admin = Admin(app, name='Order Aggregator', template_mode='bootstrap3')
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 310, in register
+    raise ValueError(
+ValueError: The name 'admin' is already registered for a different blueprint. Use 'name=' to provide a unique name.
+[2025-12-20 18:35:15 +0300] [6628] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/app/__init__.py", line 68, in create_app
+    admin = Admin(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 365, in register
+    deferred(state)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 431, in <lambda>
+    lambda s: s.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 110, in add_url_rule
+    self.app.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1052, in add_url_rule
+    rule = self.url_rule_class(rule, methods=methods, **options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/rules.py", line 457, in __init__
+    raise ValueError(f"URL rule '{string}' must start with a slash.")
+ValueError: URL rule 'None/admin/' must start with a slash.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/var/www/order_aggregator/wsgi.py", line 18, in <module>
+    application = create_app()
+  File "/var/www/order_aggregator/wsgi.py", line 15, in create_app
+    return app_factory()
+  File "/var/www/order_aggregator/app/__init__.py", line 91, in create_app
+    admin = Admin(app, name='Order Aggregator', template_mode='bootstrap3')
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 310, in register
+    raise ValueError(
+ValueError: The name 'admin' is already registered for a different blueprint. Use 'name=' to provide a unique name.
+[2025-12-20 18:35:15 +0300] [6626] [ERROR] Worker (pid:6627) exited with code 3
+[2025-12-20 18:35:15 +0300] [6626] [ERROR] Worker (pid:6628) was sent SIGTERM!
+[2025-12-20 18:35:16 +0300] [6626] [ERROR] Shutting down: Master
+[2025-12-20 18:35:16 +0300] [6626] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:35:27 +0300] [6632] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/app/__init__.py", line 68, in create_app
+    admin = Admin(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 365, in register
+    deferred(state)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 431, in <lambda>
+    lambda s: s.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 110, in add_url_rule
+    self.app.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1052, in add_url_rule
+    rule = self.url_rule_class(rule, methods=methods, **options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/rules.py", line 457, in __init__
+    raise ValueError(f"URL rule '{string}' must start with a slash.")
+ValueError: URL rule 'None/admin/' must start with a slash.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/var/www/order_aggregator/wsgi.py", line 18, in <module>
+    application = create_app()
+  File "/var/www/order_aggregator/wsgi.py", line 15, in create_app
+    return app_factory()
+  File "/var/www/order_aggregator/app/__init__.py", line 91, in create_app
+    admin = Admin(app, name='Order Aggregator', template_mode='bootstrap3')
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 310, in register
+    raise ValueError(
+ValueError: The name 'admin' is already registered for a different blueprint. Use 'name=' to provide a unique name.
+[2025-12-20 18:35:27 +0300] [6633] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/app/__init__.py", line 68, in create_app
+    admin = Admin(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 365, in register
+    deferred(state)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 431, in <lambda>
+    lambda s: s.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 110, in add_url_rule
+    self.app.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1052, in add_url_rule
+    rule = self.url_rule_class(rule, methods=methods, **options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/rules.py", line 457, in __init__
+    raise ValueError(f"URL rule '{string}' must start with a slash.")
+ValueError: URL rule 'None/admin/' must start with a slash.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/var/www/order_aggregator/wsgi.py", line 18, in <module>
+    application = create_app()
+  File "/var/www/order_aggregator/wsgi.py", line 15, in create_app
+    return app_factory()
+  File "/var/www/order_aggregator/app/__init__.py", line 91, in create_app
+    admin = Admin(app, name='Order Aggregator', template_mode='bootstrap3')
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 310, in register
+    raise ValueError(
+ValueError: The name 'admin' is already registered for a different blueprint. Use 'name=' to provide a unique name.
+[2025-12-20 18:35:27 +0300] [6631] [ERROR] Worker (pid:6632) exited with code 3
+[2025-12-20 18:35:27 +0300] [6631] [ERROR] Worker (pid:6633) was sent SIGTERM!
+[2025-12-20 18:35:27 +0300] [6631] [ERROR] Shutting down: Master
+[2025-12-20 18:35:27 +0300] [6631] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:35:38 +0300] [6635] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/app/__init__.py", line 68, in create_app
+    admin = Admin(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 365, in register
+    deferred(state)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 431, in <lambda>
+    lambda s: s.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 110, in add_url_rule
+    self.app.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1052, in add_url_rule
+    rule = self.url_rule_class(rule, methods=methods, **options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/rules.py", line 457, in __init__
+    raise ValueError(f"URL rule '{string}' must start with a slash.")
+ValueError: URL rule 'None/admin/' must start with a slash.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/var/www/order_aggregator/wsgi.py", line 18, in <module>
+    application = create_app()
+  File "/var/www/order_aggregator/wsgi.py", line 15, in create_app
+    return app_factory()
+  File "/var/www/order_aggregator/app/__init__.py", line 91, in create_app
+    admin = Admin(app, name='Order Aggregator', template_mode='bootstrap3')
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 310, in register
+    raise ValueError(
+ValueError: The name 'admin' is already registered for a different blueprint. Use 'name=' to provide a unique name.
+[2025-12-20 18:35:39 +0300] [6636] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/app/__init__.py", line 68, in create_app
+    admin = Admin(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 365, in register
+    deferred(state)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 431, in <lambda>
+    lambda s: s.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 110, in add_url_rule
+    self.app.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1052, in add_url_rule
+    rule = self.url_rule_class(rule, methods=methods, **options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/rules.py", line 457, in __init__
+    raise ValueError(f"URL rule '{string}' must start with a slash.")
+ValueError: URL rule 'None/admin/' must start with a slash.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/var/www/order_aggregator/wsgi.py", line 18, in <module>
+    application = create_app()
+  File "/var/www/order_aggregator/wsgi.py", line 15, in create_app
+    return app_factory()
+  File "/var/www/order_aggregator/app/__init__.py", line 91, in create_app
+    admin = Admin(app, name='Order Aggregator', template_mode='bootstrap3')
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 310, in register
+    raise ValueError(
+ValueError: The name 'admin' is already registered for a different blueprint. Use 'name=' to provide a unique name.
+[2025-12-20 18:35:39 +0300] [6634] [ERROR] Worker (pid:6635) exited with code 3
+[2025-12-20 18:35:39 +0300] [6634] [ERROR] Worker (pid:6636) was sent SIGTERM!
+[2025-12-20 18:35:39 +0300] [6634] [ERROR] Shutting down: Master
+[2025-12-20 18:35:39 +0300] [6634] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:35:50 +0300] [6642] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/app/__init__.py", line 68, in create_app
+    admin = Admin(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 365, in register
+    deferred(state)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 431, in <lambda>
+    lambda s: s.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 110, in add_url_rule
+    self.app.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1052, in add_url_rule
+    rule = self.url_rule_class(rule, methods=methods, **options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/rules.py", line 457, in __init__
+    raise ValueError(f"URL rule '{string}' must start with a slash.")
+ValueError: URL rule 'None/admin/' must start with a slash.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/var/www/order_aggregator/wsgi.py", line 18, in <module>
+    application = create_app()
+  File "/var/www/order_aggregator/wsgi.py", line 15, in create_app
+    return app_factory()
+  File "/var/www/order_aggregator/app/__init__.py", line 91, in create_app
+    admin = Admin(app, name='Order Aggregator', template_mode='bootstrap3')
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 310, in register
+    raise ValueError(
+ValueError: The name 'admin' is already registered for a different blueprint. Use 'name=' to provide a unique name.
+[2025-12-20 18:35:50 +0300] [6641] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/app/__init__.py", line 68, in create_app
+    admin = Admin(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 365, in register
+    deferred(state)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 431, in <lambda>
+    lambda s: s.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 110, in add_url_rule
+    self.app.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1052, in add_url_rule
+    rule = self.url_rule_class(rule, methods=methods, **options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/rules.py", line 457, in __init__
+    raise ValueError(f"URL rule '{string}' must start with a slash.")
+ValueError: URL rule 'None/admin/' must start with a slash.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/var/www/order_aggregator/wsgi.py", line 18, in <module>
+    application = create_app()
+  File "/var/www/order_aggregator/wsgi.py", line 15, in create_app
+    return app_factory()
+  File "/var/www/order_aggregator/app/__init__.py", line 91, in create_app
+    admin = Admin(app, name='Order Aggregator', template_mode='bootstrap3')
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 310, in register
+    raise ValueError(
+ValueError: The name 'admin' is already registered for a different blueprint. Use 'name=' to provide a unique name.
+[2025-12-20 18:35:50 +0300] [6640] [ERROR] Worker (pid:6642) exited with code 3
+[2025-12-20 18:35:50 +0300] [6640] [ERROR] Worker (pid:6641) was sent SIGTERM!
+[2025-12-20 18:35:50 +0300] [6640] [ERROR] Shutting down: Master
+[2025-12-20 18:35:50 +0300] [6640] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:36:01 +0300] [6647] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/app/__init__.py", line 68, in create_app
+    admin = Admin(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 365, in register
+    deferred(state)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 431, in <lambda>
+    lambda s: s.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 110, in add_url_rule
+    self.app.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1052, in add_url_rule
+    rule = self.url_rule_class(rule, methods=methods, **options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/rules.py", line 457, in __init__
+    raise ValueError(f"URL rule '{string}' must start with a slash.")
+ValueError: URL rule 'None/admin/' must start with a slash.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/var/www/order_aggregator/wsgi.py", line 18, in <module>
+    application = create_app()
+  File "/var/www/order_aggregator/wsgi.py", line 15, in create_app
+    return app_factory()
+  File "/var/www/order_aggregator/app/__init__.py", line 91, in create_app
+    admin = Admin(app, name='Order Aggregator', template_mode='bootstrap3')
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 310, in register
+    raise ValueError(
+ValueError: The name 'admin' is already registered for a different blueprint. Use 'name=' to provide a unique name.
+[2025-12-20 18:36:01 +0300] [6648] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/app/__init__.py", line 68, in create_app
+    admin = Admin(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 365, in register
+    deferred(state)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 431, in <lambda>
+    lambda s: s.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 110, in add_url_rule
+    self.app.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1052, in add_url_rule
+    rule = self.url_rule_class(rule, methods=methods, **options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/rules.py", line 457, in __init__
+    raise ValueError(f"URL rule '{string}' must start with a slash.")
+ValueError: URL rule 'None/admin/' must start with a slash.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/var/www/order_aggregator/wsgi.py", line 18, in <module>
+    application = create_app()
+  File "/var/www/order_aggregator/wsgi.py", line 15, in create_app
+    return app_factory()
+  File "/var/www/order_aggregator/app/__init__.py", line 91, in create_app
+    admin = Admin(app, name='Order Aggregator', template_mode='bootstrap3')
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 310, in register
+    raise ValueError(
+ValueError: The name 'admin' is already registered for a different blueprint. Use 'name=' to provide a unique name.
+[2025-12-20 18:36:01 +0300] [6646] [ERROR] Worker (pid:6647) exited with code 3
+[2025-12-20 18:36:01 +0300] [6646] [ERROR] Worker (pid:6648) was sent SIGTERM!
+[2025-12-20 18:36:01 +0300] [6646] [ERROR] Shutting down: Master
+[2025-12-20 18:36:01 +0300] [6646] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:36:13 +0300] [6650] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/app/__init__.py", line 68, in create_app
+    admin = Admin(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 365, in register
+    deferred(state)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 431, in <lambda>
+    lambda s: s.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 110, in add_url_rule
+    self.app.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1052, in add_url_rule
+    rule = self.url_rule_class(rule, methods=methods, **options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/rules.py", line 457, in __init__
+    raise ValueError(f"URL rule '{string}' must start with a slash.")
+ValueError: URL rule 'None/admin/' must start with a slash.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/var/www/order_aggregator/wsgi.py", line 18, in <module>
+    application = create_app()
+  File "/var/www/order_aggregator/wsgi.py", line 15, in create_app
+    return app_factory()
+  File "/var/www/order_aggregator/app/__init__.py", line 91, in create_app
+    admin = Admin(app, name='Order Aggregator', template_mode='bootstrap3')
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 310, in register
+    raise ValueError(
+ValueError: The name 'admin' is already registered for a different blueprint. Use 'name=' to provide a unique name.
+[2025-12-20 18:36:13 +0300] [6652] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/app/__init__.py", line 68, in create_app
+    admin = Admin(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 365, in register
+    deferred(state)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 431, in <lambda>
+    lambda s: s.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 110, in add_url_rule
+    self.app.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1052, in add_url_rule
+    rule = self.url_rule_class(rule, methods=methods, **options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/rules.py", line 457, in __init__
+    raise ValueError(f"URL rule '{string}' must start with a slash.")
+ValueError: URL rule 'None/admin/' must start with a slash.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/var/www/order_aggregator/wsgi.py", line 18, in <module>
+    application = create_app()
+  File "/var/www/order_aggregator/wsgi.py", line 15, in create_app
+    return app_factory()
+  File "/var/www/order_aggregator/app/__init__.py", line 91, in create_app
+    admin = Admin(app, name='Order Aggregator', template_mode='bootstrap3')
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 310, in register
+    raise ValueError(
+ValueError: The name 'admin' is already registered for a different blueprint. Use 'name=' to provide a unique name.
+[2025-12-20 18:36:13 +0300] [6649] [ERROR] Worker (pid:6650) exited with code 3
+[2025-12-20 18:36:13 +0300] [6649] [ERROR] Worker (pid:6652) was sent SIGTERM!
+[2025-12-20 18:36:13 +0300] [6649] [ERROR] Shutting down: Master
+[2025-12-20 18:36:13 +0300] [6649] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:36:24 +0300] [6656] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/app/__init__.py", line 68, in create_app
+    admin = Admin(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 365, in register
+    deferred(state)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 431, in <lambda>
+    lambda s: s.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 110, in add_url_rule
+    self.app.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1052, in add_url_rule
+    rule = self.url_rule_class(rule, methods=methods, **options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/rules.py", line 457, in __init__
+    raise ValueError(f"URL rule '{string}' must start with a slash.")
+ValueError: URL rule 'None/admin/' must start with a slash.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/var/www/order_aggregator/wsgi.py", line 18, in <module>
+    application = create_app()
+  File "/var/www/order_aggregator/wsgi.py", line 15, in create_app
+    return app_factory()
+  File "/var/www/order_aggregator/app/__init__.py", line 91, in create_app
+    admin = Admin(app, name='Order Aggregator', template_mode='bootstrap3')
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 310, in register
+    raise ValueError(
+ValueError: The name 'admin' is already registered for a different blueprint. Use 'name=' to provide a unique name.
+[2025-12-20 18:36:24 +0300] [6657] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/app/__init__.py", line 68, in create_app
+    admin = Admin(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 365, in register
+    deferred(state)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 431, in <lambda>
+    lambda s: s.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 110, in add_url_rule
+    self.app.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1052, in add_url_rule
+    rule = self.url_rule_class(rule, methods=methods, **options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/rules.py", line 457, in __init__
+    raise ValueError(f"URL rule '{string}' must start with a slash.")
+ValueError: URL rule 'None/admin/' must start with a slash.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/var/www/order_aggregator/wsgi.py", line 18, in <module>
+    application = create_app()
+  File "/var/www/order_aggregator/wsgi.py", line 15, in create_app
+    return app_factory()
+  File "/var/www/order_aggregator/app/__init__.py", line 91, in create_app
+    admin = Admin(app, name='Order Aggregator', template_mode='bootstrap3')
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 310, in register
+    raise ValueError(
+ValueError: The name 'admin' is already registered for a different blueprint. Use 'name=' to provide a unique name.
+[2025-12-20 18:36:24 +0300] [6655] [ERROR] Worker (pid:6656) exited with code 3
+[2025-12-20 18:36:24 +0300] [6655] [ERROR] Worker (pid:6657) was sent SIGTERM!
+[2025-12-20 18:36:24 +0300] [6655] [ERROR] Shutting down: Master
+[2025-12-20 18:36:24 +0300] [6655] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:36:35 +0300] [6659] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/app/__init__.py", line 68, in create_app
+    admin = Admin(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 365, in register
+    deferred(state)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 431, in <lambda>
+    lambda s: s.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 110, in add_url_rule
+    self.app.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1052, in add_url_rule
+    rule = self.url_rule_class(rule, methods=methods, **options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/rules.py", line 457, in __init__
+    raise ValueError(f"URL rule '{string}' must start with a slash.")
+ValueError: URL rule 'None/admin/' must start with a slash.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/var/www/order_aggregator/wsgi.py", line 18, in <module>
+    application = create_app()
+  File "/var/www/order_aggregator/wsgi.py", line 15, in create_app
+    return app_factory()
+  File "/var/www/order_aggregator/app/__init__.py", line 91, in create_app
+    admin = Admin(app, name='Order Aggregator', template_mode='bootstrap3')
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 310, in register
+    raise ValueError(
+ValueError: The name 'admin' is already registered for a different blueprint. Use 'name=' to provide a unique name.
+[2025-12-20 18:36:35 +0300] [6660] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/app/__init__.py", line 68, in create_app
+    admin = Admin(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 365, in register
+    deferred(state)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 431, in <lambda>
+    lambda s: s.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 110, in add_url_rule
+    self.app.add_url_rule(
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 1052, in add_url_rule
+    rule = self.url_rule_class(rule, methods=methods, **options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/werkzeug/routing/rules.py", line 457, in __init__
+    raise ValueError(f"URL rule '{string}' must start with a slash.")
+ValueError: URL rule 'None/admin/' must start with a slash.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/var/www/order_aggregator/wsgi.py", line 18, in <module>
+    application = create_app()
+  File "/var/www/order_aggregator/wsgi.py", line 15, in create_app
+    return app_factory()
+  File "/var/www/order_aggregator/app/__init__.py", line 91, in create_app
+    admin = Admin(app, name='Order Aggregator', template_mode='bootstrap3')
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 525, in __init__
+    self._set_admin_index_view(index_view=index_view, endpoint=endpoint, url=url)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 570, in _set_admin_index_view
+    self.add_view(self.index_view)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask_admin/base.py", line 543, in add_view
+    self.app.register_blueprint(view.create_blueprint(self))
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/scaffold.py", line 50, in wrapper_func
+    return f(self, *args, **kwargs)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/app.py", line 997, in register_blueprint
+    blueprint.register(self, options)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/flask/blueprints.py", line 310, in register
+    raise ValueError(
+ValueError: The name 'admin' is already registered for a different blueprint. Use 'name=' to provide a unique name.
+[2025-12-20 18:36:35 +0300] [6658] [ERROR] Worker (pid:6659) exited with code 3
+[2025-12-20 18:36:35 +0300] [6658] [ERROR] Worker (pid:6660) was sent SIGTERM!
+[2025-12-20 18:36:35 +0300] [6658] [ERROR] Shutting down: Master
+[2025-12-20 18:36:35 +0300] [6658] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:57:01 +0300] [7324] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:57:01 +0300] [7323] [ERROR] Worker (pid:7324) exited with code 3
+[2025-12-20 18:57:01 +0300] [7323] [ERROR] Shutting down: Master
+[2025-12-20 18:57:01 +0300] [7323] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:57:13 +0300] [7334] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:57:13 +0300] [7333] [ERROR] Worker (pid:7334) exited with code 3
+[2025-12-20 18:57:13 +0300] [7333] [ERROR] Shutting down: Master
+[2025-12-20 18:57:13 +0300] [7333] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:57:23 +0300] [7339] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:57:23 +0300] [7338] [ERROR] Worker (pid:7339) exited with code 3
+[2025-12-20 18:57:23 +0300] [7338] [ERROR] Shutting down: Master
+[2025-12-20 18:57:23 +0300] [7338] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:57:33 +0300] [7341] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:57:33 +0300] [7340] [ERROR] Worker (pid:7341) exited with code 3
+[2025-12-20 18:57:33 +0300] [7340] [ERROR] Shutting down: Master
+[2025-12-20 18:57:33 +0300] [7340] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:57:44 +0300] [7343] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:57:44 +0300] [7342] [ERROR] Worker (pid:7343) exited with code 3
+[2025-12-20 18:57:44 +0300] [7342] [ERROR] Shutting down: Master
+[2025-12-20 18:57:44 +0300] [7342] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:57:54 +0300] [7347] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:57:54 +0300] [7346] [ERROR] Worker (pid:7347) exited with code 3
+[2025-12-20 18:57:54 +0300] [7346] [ERROR] Shutting down: Master
+[2025-12-20 18:57:54 +0300] [7346] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:58:05 +0300] [7352] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:58:05 +0300] [7351] [ERROR] Worker (pid:7352) exited with code 3
+[2025-12-20 18:58:05 +0300] [7351] [ERROR] Shutting down: Master
+[2025-12-20 18:58:05 +0300] [7351] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:58:16 +0300] [7355] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:58:16 +0300] [7356] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:58:16 +0300] [7354] [ERROR] Worker (pid:7355) exited with code 3
+[2025-12-20 18:58:16 +0300] [7354] [ERROR] Worker (pid:7356) was sent SIGTERM!
+[2025-12-20 18:58:16 +0300] [7354] [ERROR] Shutting down: Master
+[2025-12-20 18:58:16 +0300] [7354] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:58:26 +0300] [7361] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:58:26 +0300] [7362] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:58:26 +0300] [7360] [ERROR] Worker (pid:7361) exited with code 3
+[2025-12-20 18:58:26 +0300] [7360] [ERROR] Worker (pid:7362) was sent SIGTERM!
+[2025-12-20 18:58:26 +0300] [7360] [ERROR] Shutting down: Master
+[2025-12-20 18:58:26 +0300] [7360] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:58:36 +0300] [7366] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:58:36 +0300] [7365] [ERROR] Worker (pid:7366) exited with code 3
+[2025-12-20 18:58:36 +0300] [7365] [ERROR] Shutting down: Master
+[2025-12-20 18:58:36 +0300] [7365] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:58:47 +0300] [7370] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:58:47 +0300] [7369] [ERROR] Worker (pid:7370) exited with code 3
+[2025-12-20 18:58:47 +0300] [7369] [ERROR] Shutting down: Master
+[2025-12-20 18:58:47 +0300] [7369] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:58:57 +0300] [7372] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:58:57 +0300] [7371] [ERROR] Worker (pid:7372) exited with code 3
+[2025-12-20 18:58:57 +0300] [7371] [ERROR] Shutting down: Master
+[2025-12-20 18:58:57 +0300] [7371] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:59:08 +0300] [7377] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:59:08 +0300] [7378] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:59:08 +0300] [7376] [ERROR] Worker (pid:7377) exited with code 3
+[2025-12-20 18:59:08 +0300] [7376] [ERROR] Worker (pid:7378) was sent SIGTERM!
+[2025-12-20 18:59:08 +0300] [7376] [ERROR] Shutting down: Master
+[2025-12-20 18:59:08 +0300] [7376] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:59:19 +0300] [7382] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:59:19 +0300] [7381] [ERROR] Worker (pid:7382) exited with code 3
+[2025-12-20 18:59:19 +0300] [7381] [ERROR] Shutting down: Master
+[2025-12-20 18:59:19 +0300] [7381] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:59:29 +0300] [7387] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:59:29 +0300] [7388] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:59:29 +0300] [7386] [ERROR] Worker (pid:7387) exited with code 3
+[2025-12-20 18:59:29 +0300] [7386] [ERROR] Worker (pid:7388) was sent SIGTERM!
+[2025-12-20 18:59:29 +0300] [7386] [ERROR] Shutting down: Master
+[2025-12-20 18:59:29 +0300] [7386] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:59:32 +0300] [7394] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:59:32 +0300] [7393] [ERROR] Worker (pid:7394) exited with code 3
+[2025-12-20 18:59:32 +0300] [7393] [ERROR] Shutting down: Master
+[2025-12-20 18:59:32 +0300] [7393] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:59:42 +0300] [7402] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:59:42 +0300] [7403] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:59:42 +0300] [7401] [ERROR] Worker (pid:7402) exited with code 3
+[2025-12-20 18:59:42 +0300] [7401] [ERROR] Worker (pid:7403) was sent SIGTERM!
+[2025-12-20 18:59:42 +0300] [7401] [ERROR] Shutting down: Master
+[2025-12-20 18:59:42 +0300] [7401] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 18:59:53 +0300] [7405] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 18:59:53 +0300] [7404] [ERROR] Worker (pid:7405) exited with code 3
+[2025-12-20 18:59:53 +0300] [7404] [ERROR] Shutting down: Master
+[2025-12-20 18:59:53 +0300] [7404] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 19:00:04 +0300] [7410] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:00:04 +0300] [7409] [ERROR] Worker (pid:7410) exited with code 3
+[2025-12-20 19:00:04 +0300] [7411] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:00:04 +0300] [7409] [ERROR] Worker (pid:7411) exited with code 3
+[2025-12-20 19:00:05 +0300] [7422] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:00:06 +0300] [7417] [ERROR] Worker (pid:7422) exited with code 3
+[2025-12-20 19:00:06 +0300] [7417] [ERROR] Shutting down: Master
+[2025-12-20 19:00:06 +0300] [7417] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 19:00:16 +0300] [7427] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:00:16 +0300] [7426] [ERROR] Worker (pid:7427) exited with code 3
+[2025-12-20 19:00:16 +0300] [7426] [ERROR] Shutting down: Master
+[2025-12-20 19:00:16 +0300] [7426] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 19:00:27 +0300] [7430] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:00:27 +0300] [7429] [ERROR] Worker (pid:7430) exited with code 3
+[2025-12-20 19:00:27 +0300] [7429] [ERROR] Shutting down: Master
+[2025-12-20 19:00:27 +0300] [7429] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 19:00:36 +0300] [7438] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:00:36 +0300] [7439] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:00:36 +0300] [7437] [ERROR] Worker (pid:7438) exited with code 3
+[2025-12-20 19:00:36 +0300] [7437] [ERROR] Worker (pid:7439) was sent SIGTERM!
+[2025-12-20 19:00:36 +0300] [7437] [ERROR] Shutting down: Master
+[2025-12-20 19:00:36 +0300] [7437] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 19:00:46 +0300] [7450] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:00:46 +0300] [7449] [ERROR] Worker (pid:7450) exited with code 3
+[2025-12-20 19:00:46 +0300] [7449] [ERROR] Shutting down: Master
+[2025-12-20 19:00:46 +0300] [7449] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 19:00:57 +0300] [7452] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:00:57 +0300] [7451] [ERROR] Worker (pid:7452) exited with code 3
+[2025-12-20 19:00:57 +0300] [7451] [ERROR] Shutting down: Master
+[2025-12-20 19:00:57 +0300] [7451] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 19:01:08 +0300] [7457] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:01:08 +0300] [7456] [ERROR] Worker (pid:7457) exited with code 3
+[2025-12-20 19:01:08 +0300] [7456] [ERROR] Shutting down: Master
+[2025-12-20 19:01:08 +0300] [7456] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 19:01:18 +0300] [7461] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:01:18 +0300] [7462] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:01:18 +0300] [7460] [ERROR] Worker (pid:7461) exited with code 3
+[2025-12-20 19:01:18 +0300] [7460] [ERROR] Worker (pid:7462) was sent SIGTERM!
+[2025-12-20 19:01:18 +0300] [7460] [ERROR] Shutting down: Master
+[2025-12-20 19:01:18 +0300] [7460] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 19:01:29 +0300] [7469] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:01:29 +0300] [7468] [ERROR] Worker (pid:7469) exited with code 3
+[2025-12-20 19:01:29 +0300] [7468] [ERROR] Shutting down: Master
+[2025-12-20 19:01:29 +0300] [7468] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 19:01:39 +0300] [7471] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:01:39 +0300] [7470] [ERROR] Worker (pid:7471) exited with code 3
+[2025-12-20 19:01:39 +0300] [7470] [ERROR] Shutting down: Master
+[2025-12-20 19:01:39 +0300] [7470] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 19:01:50 +0300] [7473] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:01:50 +0300] [7474] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:01:50 +0300] [7472] [ERROR] Worker (pid:7473) exited with code 3
+[2025-12-20 19:01:50 +0300] [7472] [ERROR] Worker (pid:7474) was sent SIGTERM!
+[2025-12-20 19:01:50 +0300] [7472] [ERROR] Shutting down: Master
+[2025-12-20 19:01:50 +0300] [7472] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 19:02:00 +0300] [7478] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:02:00 +0300] [7477] [ERROR] Worker (pid:7478) exited with code 3
+[2025-12-20 19:02:00 +0300] [7477] [ERROR] Shutting down: Master
+[2025-12-20 19:02:00 +0300] [7477] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 19:02:11 +0300] [7482] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:02:11 +0300] [7481] [ERROR] Worker (pid:7482) exited with code 3
+[2025-12-20 19:02:11 +0300] [7481] [ERROR] Shutting down: Master
+[2025-12-20 19:02:11 +0300] [7481] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 19:02:21 +0300] [7487] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:02:21 +0300] [7486] [ERROR] Worker (pid:7487) exited with code 3
+[2025-12-20 19:02:21 +0300] [7486] [ERROR] Shutting down: Master
+[2025-12-20 19:02:21 +0300] [7486] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 19:02:32 +0300] [7489] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:02:32 +0300] [7490] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:02:32 +0300] [7488] [ERROR] Worker (pid:7489) exited with code 3
+[2025-12-20 19:02:32 +0300] [7488] [ERROR] Worker (pid:7490) was sent SIGTERM!
+[2025-12-20 19:02:32 +0300] [7488] [ERROR] Shutting down: Master
+[2025-12-20 19:02:32 +0300] [7488] [ERROR] Reason: Worker failed to boot.
+[2025-12-20 19:02:43 +0300] [7494] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:02:43 +0300] [7495] [ERROR] Exception in worker process
+Traceback (most recent call last):
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/arbiter.py", line 609, in spawn_worker
+    worker.init_process()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 134, in init_process
+    self.load_wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/workers/base.py", line 146, in load_wsgi
+    self.wsgi = self.app.wsgi()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/base.py", line 67, in wsgi
+    self.callable = self.load()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 58, in load
+    return self.load_wsgiapp()
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/app/wsgiapp.py", line 48, in load_wsgiapp
+    return util.import_app(self.app_uri)
+  File "/var/www/order_aggregator/venv/lib/python3.10/site-packages/gunicorn/util.py", line 371, in import_app
+    mod = importlib.import_module(module)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'wsgi_8000'
+[2025-12-20 19:02:43 +0300] [7493] [ERROR] Worker (pid:7494) exited with code 3
+[2025-12-20 19:02:43 +0300] [7493] [ERROR] Worker (pid:7495) was sent SIGTERM!
+[2025-12-20 19:02:43 +0300] [7493] [ERROR] Shutting down: Master
+[2025-12-20 19:02:43 +0300] [7493] [ERROR] Reason: Worker failed to boot.

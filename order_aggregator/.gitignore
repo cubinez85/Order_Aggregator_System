@@ -1,0 +1,5 @@
+__pycache__/
+venv/
+migrations/
+.env
+app/__pycache__/

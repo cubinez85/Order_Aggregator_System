@@ -1,0 +1,9 @@
+[2025-12-20 18:41:46 +0300] [6856] [INFO] Starting gunicorn 21.2.0
+[2025-12-20 18:41:46 +0300] [6856] [INFO] Listening at: http://0.0.0.0:8000 (6856)
+[2025-12-20 18:41:46 +0300] [6856] [INFO] Using worker: sync
+[2025-12-20 18:41:46 +0300] [6858] [INFO] Booting worker with pid: 6858
+[2025-12-20 18:41:46 +0300] [6859] [INFO] Booting worker with pid: 6859
+[2025-12-20 18:43:06 +0300] [6856] [INFO] Handling signal: term
+[2025-12-20 18:43:06 +0300] [6859] [INFO] Worker exiting (pid: 6859)
+[2025-12-20 18:43:06 +0300] [6858] [INFO] Worker exiting (pid: 6858)
+[2025-12-20 18:43:06 +0300] [6856] [INFO] Shutting down: Master
