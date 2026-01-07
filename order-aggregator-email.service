@@ -1,0 +1,25 @@
+[Unit]
+Description=Order Aggregator Email Parser Service
+After=network.target
+Wants=order-aggregator.service
+
+[Service]
+Type=simple
+User=cubinez85
+Group=cubinez85
+WorkingDirectory=/var/www/order_aggregator
+Environment="PATH=/var/www/order_aggregator/venv/bin"
+Environment="FLASK_ENV=production"
+Environment="PYTHONPATH=/var/www/order_aggregator"
+Environment="INPUT_FILES_DIR=/var/www/order_aggregator/input_files"
+
+# Запускаем фоновый процесс проверки email
+ExecStart=/var/www/order_aggregator/venv/bin/python /var/www/order_aggregator/app/email_checker_simple_final.py
+
+Restart=always
+RestartSec=10
+StandardOutput=append:/var/www/order_aggregator/logs/email-service.log
+StandardError=append:/var/www/order_aggregator/logs/email-error.log
+
+[Install]
+WantedBy=multi-user.target
