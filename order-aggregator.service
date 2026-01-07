@@ -1,0 +1,28 @@
+[Unit]
+Description=Order Aggregator System
+After=network.target
+
+[Service]
+Type=simple
+User=cubinez85
+Group=cubinez85
+WorkingDirectory=/var/www/order_aggregator
+Environment="PATH=/var/www/order_aggregator/venv/bin"
+Environment="FLASK_ENV=production"
+Environment="DATABASE_URL=postgresql://develop_user:W7Nvro_zPu@localhost:5432/order_aggregator_db"
+
+# Используем preload для ускорения и стабильности
+ExecStart=/var/www/order_aggregator/venv/bin/gunicorn \
+          --workers 1 \
+          --bind 127.0.0.1:8000 \
+          --preload \
+          --access-logfile /var/www/order_aggregator/logs/gunicorn-access.log \
+          --error-logfile /var/www/order_aggregator/logs/gunicorn-error.log \
+          --log-level warning \
+          main:app
+
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
